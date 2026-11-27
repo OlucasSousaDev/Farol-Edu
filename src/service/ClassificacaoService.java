@@ -19,7 +19,7 @@ public class ClassificacaoService {
     private int frequencia=0;
     private int ocorrencias=0;
     private int numeroDeAlertas=0;
-    ClassificacaoService(Aluno aluno,Turma turma,int numeroDeAlerta ){
+    public ClassificacaoService(Aluno aluno,Turma turma,int numeroDeAlerta ){
         this.aluno=aluno;
         this.turma=turma;
         this.media=aluno.getMediaBimestral();
@@ -40,7 +40,8 @@ public class ClassificacaoService {
     if (media < 6) {
         numeroDeAlertas++;
     }
-    if (freq < 75) {
+    if (freq 
+             < 75) {
         numeroDeAlertas++;
     }
     if (ocorrencias > 2) {
@@ -50,12 +51,15 @@ public class ClassificacaoService {
     if (numeroDeAlertas == 0) {
         return "Boa";
     } else if (numeroDeAlertas == 1) {
-        return "Média";
+        return "normal";
     } else if (numeroDeAlertas == 2) {
         return "Alerta";
     } else {
         return "Crítico";
     }
 }
-   
+        
+        public int getNumerodeAlertas(int numeroDeAlertas){
+            return numeroDeAlertas;
+        }
 }

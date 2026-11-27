@@ -16,4 +16,12 @@ public class Professor extends Usuario{
         this.nome = nome;
         
     }
+    public String getNome() {
+    return nome;
+}
+    public void setNome(String nomr){
+        this.nome=nome;
+    }
+ 
+    
 }

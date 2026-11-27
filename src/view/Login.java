@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import  controller.ValidacaoLogin;
 
 /**
  *
@@ -11,14 +12,19 @@ package view;
 public class Login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
-
+    
     /**
      * Creates new form Login
      */
+    private ValidacaoLogin validacao;
+
+    
     public Login() {
         initComponents();
+        validacao= new ValidacaoLogin(this);
+        
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -33,13 +39,13 @@ public class Login extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        jUsuario = new javax.swing.JTextField();
+        jSenhaUsuario = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        jPerfilUsuario = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        BentrarLogin = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -75,9 +81,14 @@ public class Login extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(46, 35, 70));
         jLabel2.setText("senha:");
 
-        jTextField1.setBackground(new java.awt.Color(240, 237, 248));
+        jUsuario.setBackground(new java.awt.Color(240, 237, 248));
+        jUsuario.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jUsuario.setForeground(new java.awt.Color(0, 0, 0));
+        jUsuario.addActionListener(this::jUsuarioActionPerformed);
 
-        jTextField2.setBackground(new java.awt.Color(240, 237, 248));
+        jSenhaUsuario.setBackground(new java.awt.Color(240, 237, 248));
+        jSenhaUsuario.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jSenhaUsuario.setForeground(new java.awt.Color(0, 0, 0));
 
         jLabel3.setFont(new java.awt.Font("Montserrat", 0, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(46, 35, 70));
@@ -87,15 +98,17 @@ public class Login extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(46, 35, 70));
         jLabel4.setText("usuário:");
 
-        jComboBox1.setBackground(new java.awt.Color(46, 35, 70));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione", "Professorª", "Secretaria" }));
+        jPerfilUsuario.setBackground(new java.awt.Color(46, 35, 70));
+        jPerfilUsuario.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione", "Professor", "Secretaria" }));
+        jPerfilUsuario.addActionListener(this::jPerfilUsuarioActionPerformed);
 
         jLabel5.setFont(new java.awt.Font("Montserrat", 0, 14)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(46, 35, 70));
         jLabel5.setText("selecione o perfil");
 
-        jButton1.setBackground(new java.awt.Color(46, 35, 70));
-        jButton1.setText("Entrar");
+        BentrarLogin.setBackground(new java.awt.Color(46, 35, 70));
+        BentrarLogin.setText("Entrar");
+        BentrarLogin.addActionListener(this::BentrarLoginActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -111,14 +124,14 @@ public class Login extends javax.swing.JFrame {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel4)
                             .addComponent(jLabel2)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel5)
                             .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                                 .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jPerfilUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(BentrarLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jSenhaUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGap(95, 95, 95)
                         .addComponent(jLabel3)))
@@ -133,17 +146,17 @@ public class Login extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(8, 8, 8)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jSenhaUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
+                    .addComponent(jPerfilUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BentrarLogin))
                 .addContainerGap(63, Short.MAX_VALUE))
         );
 
@@ -185,6 +198,37 @@ public class Login extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jPerfilUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPerfilUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jPerfilUsuarioActionPerformed
+
+    private void BentrarLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BentrarLoginActionPerformed
+        String usuario = jUsuario.getText();
+    String senha = jSenhaUsuario.getText();
+    String perfil = (String) jPerfilUsuario.getSelectedItem();
+
+    try {
+        validacao.validar(usuario, senha, perfil);
+
+        Feedback.sucesso(this, "Sucesso!");
+        javax.swing.JFrame janela = new javax.swing.JFrame("FarolEdu");
+        janela.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+        janela.setContentPane(new panelPrincipal());
+        janela.setSize(900, 600);
+        janela.setLocationRelativeTo(null);
+        janela.setVisible(true);
+        this.dispose();
+
+    } catch (ValidacaoLogin.LoginInvalidoException e) {
+        Feedback.erro(this, e.getMessage());
+    }
+    }//GEN-LAST:event_BentrarLoginActionPerformed
+
+    private void jUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jUsuarioActionPerformed
+        
+        
+    }//GEN-LAST:event_jUsuarioActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -211,8 +255,7 @@ public class Login extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JButton BentrarLogin;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -221,7 +264,8 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JComboBox<String> jPerfilUsuario;
+    private javax.swing.JTextField jSenhaUsuario;
+    private javax.swing.JTextField jUsuario;
     // End of variables declaration//GEN-END:variables
 }

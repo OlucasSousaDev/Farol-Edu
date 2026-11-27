@@ -9,7 +9,6 @@ package model;
  * @author luc4s
  */
 public class Aluno {
-    private String nome;
     private String matricula;
     private String nomeCompleto;
     private String nivelEscolar;
@@ -20,8 +19,8 @@ public class Aluno {
     private int frquencia;
     private double mediaBimestral;
 
-    public Aluno(String nome, String matricula, String nomeCompleto, String nivelEscolar, String turno, String nomeResponsavel, String situacaoEmpregaticia, int ocorrencias, int frquencia, double mediaBimestral) {
-        this.nome = nome;
+    public Aluno( String matricula, String nomeCompleto, String nivelEscolar, String turno, String nomeResponsavel, String situacaoEmpregaticia, int ocorrencias, int frquencia, double mediaBimestral) {
+    
         this.matricula = matricula;
         this.nomeCompleto = nomeCompleto;
         this.nivelEscolar = nivelEscolar;
@@ -33,11 +32,7 @@ public class Aluno {
         this.mediaBimestral=mediaBimestral;
     }
     
-    //get
-
-    public String getNome() {
-        return nome;
-    }
+    
 
     public String getMatricula() {
         return matricula;
@@ -74,11 +69,7 @@ public class Aluno {
         return mediaBimestral;
     }
     
-    //set
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+    
 
     public void setMatricula(String matricula) {
         this.matricula = matricula;

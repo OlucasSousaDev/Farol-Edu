@@ -23,7 +23,7 @@ public class Usuario {
         return user;
     }
 
-    public String getPassoword() {
+    public String getPassword() {
         return password;
     }
 
@@ -31,7 +31,7 @@ public class Usuario {
         this.user = user;
     }
 
-    public void setPassoword(String passoword) {
+    public void setPassword(String passoword) {
         this.password = password;
     }
    

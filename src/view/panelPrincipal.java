@@ -10,11 +10,22 @@ package view;
  */
 public class panelPrincipal extends javax.swing.JPanel {
 
-    /**
-     * Creates new form panelPrincipal
-     */
     public panelPrincipal() {
         initComponents();
+        painelConteudo.setLayout(new java.awt.CardLayout());
+        painelConteudo.add(new TelaInicio(), "inicio");
+        painelConteudo.add(new panelCadastroTurma(), "cadastrarTurmas");
+        //painelConteudo.add(new panelTurmas(), "turmas");
+        // painelConteudo.add(new panelAnalise(), "Analise");
+        // painelConteudo.add(new panelCadastroAluno(), "cadastrarAluno");
+        
+        menuLateral1.setMenuListener(new MenuListener() {
+            @Override
+            public void aoNavegar(String tela) {
+                java.awt.CardLayout cl = (java.awt.CardLayout) painelConteudo.getLayout();
+                cl.show(painelConteudo, tela);
+            }
+        });
     }
 
     /**
@@ -41,7 +52,7 @@ public class panelPrincipal extends javax.swing.JPanel {
         painelConteudo.setLayout(painelConteudoLayout);
         painelConteudoLayout.setHorizontalGroup(
             painelConteudoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 590, Short.MAX_VALUE)
+            .addGap(0, 585, Short.MAX_VALUE)
         );
         painelConteudoLayout.setVerticalGroup(
             painelConteudoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -61,12 +72,12 @@ public class panelPrincipal extends javax.swing.JPanel {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(menuLateral1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(painelConteudo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addComponent(menuLateral1, javax.swing.GroupLayout.PREFERRED_SIZE, 553, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         add(jPanel1, java.awt.BorderLayout.CENTER);
@@ -78,4 +89,4 @@ public class panelPrincipal extends javax.swing.JPanel {
     private view.MenuLateral menuLateral1;
     private javax.swing.JPanel painelConteudo;
     // End of variables declaration//GEN-END:variables
-}
+}   
