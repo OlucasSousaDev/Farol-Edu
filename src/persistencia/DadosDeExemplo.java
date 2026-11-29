@@ -32,8 +32,8 @@ public class DadosDeExemplo {
 
     public static List<Professor> professores() {
         List<Professor> lista = new ArrayList<>();
-        lista.add(new Professor("marcos", "1234", "Marcos Ribeiro"));
-        lista.add(new Professor("helena", "1234", "Helena Duarte"));
+        lista.add(new Professor("marcos@prof158", "1234", "Marcos Ribeiro"));
+        lista.add(new Professor("helena@prof159", "1234", "Helena Duarte"));
         return lista;
     }
 
