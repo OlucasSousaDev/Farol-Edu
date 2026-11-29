@@ -12,20 +12,21 @@ public class panelPrincipal extends javax.swing.JPanel {
 
     public panelPrincipal() {
         initComponents();
-        painelConteudo.setLayout(new java.awt.CardLayout());
-        painelConteudo.add(new TelaInicio(), "inicio");
-        painelConteudo.add(new panelCadastroTurma(), "cadastrarTurmas");
-        //painelConteudo.add(new panelTurmas(), "turmas");
-        // painelConteudo.add(new panelAnalise(), "Analise");
-        // painelConteudo.add(new panelCadastroAluno(), "cadastrarAluno");
-        
-        menuLateral1.setMenuListener(new MenuListener() {
-            @Override
-            public void aoNavegar(String tela) {
-                java.awt.CardLayout cl = (java.awt.CardLayout) painelConteudo.getLayout();
-                cl.show(painelConteudo, tela);
-            }
-        });
+    painelConteudo.setLayout(new java.awt.CardLayout());
+    painelConteudo.add(new TelaInicio(), "inicio");
+    painelConteudo.add(new panelCadastroTurma(), "cadastrarTurmas");
+    painelConteudo.add(new panelTurmas(), "turmas");
+    painelConteudo.add(new AnaliseTurma(), "Analise");
+    painelConteudo.add(new panelCadastroAluno(), "cadastrarAluno");
+    
+    
+    menuLateral1.setMenuListener(new MenuListener() {
+        @Override
+        public void aoNavegar(String tela) {
+            java.awt.CardLayout cl = (java.awt.CardLayout) painelConteudo.getLayout();
+            cl.show(painelConteudo, tela);
+        }
+    });
     }
 
     /**

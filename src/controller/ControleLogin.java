@@ -6,7 +6,7 @@ import model.Secretaria;
 import persistencia.DadosDeExemplo;
 import view.Login;
 
-public class ValidacaoLogin {
+public class ControleLogin {
     private Login login;
 
     public static class LoginInvalidoException extends Exception {
@@ -15,7 +15,7 @@ public class ValidacaoLogin {
         }
     }
 
-    public ValidacaoLogin(Login login) {
+    public ControleLogin(Login login) {
         this.login = login;
     }
 
