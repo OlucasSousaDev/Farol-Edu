@@ -4,6 +4,11 @@
  */
 package view;
 
+
+import javax.swing.JComboBox;
+import javax.swing.JTextField;
+import controller.CadastroTurmaControle;
+
 /**
  *
  * @author Aluno
@@ -14,8 +19,29 @@ public class panelCadastroTurma extends javax.swing.JPanel {
      * Creates new form panelCadastroTurma
      */
     public panelCadastroTurma() {
-        initComponents();
+    initComponents();
+    new CadastroTurmaControle(this);
+
+}
+    public javax.swing.JTextField getTxtNome(){
+        return jnomeTurma;
     }
+    public javax.swing.JTextField getTxtAno(){
+        return janoTurma;
+    }
+    public javax.swing.JTextField getTxtdias(){
+        return jdiasPrevistosTurma;
+    }
+    public javax.swing.JComboBox<String> getCbNivelEscolar() {
+        return jnivelEscolar;
+    }
+    public javax.swing.JComboBox<String> getCbProfessor() {
+        return jprofessorTurma;
+    }
+    public javax.swing.JButton getBtnSalvar() {
+        return bSalvar;
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,17 +54,17 @@ public class panelCadastroTurma extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        jnomeTurma = new javax.swing.JTextField();
+        jdiasPrevistosTurma = new javax.swing.JTextField();
+        jnivelEscolar = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        janoTurma = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        jComboBox3 = new javax.swing.JComboBox<>();
+        jprofessorTurma = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        bSalvar = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(240, 237, 248));
 
@@ -46,12 +72,15 @@ public class panelCadastroTurma extends javax.swing.JPanel {
         jLabel1.setForeground(new java.awt.Color(91, 63, 140));
         jLabel1.setText("Cadastrar Turma");
 
-        jTextField1.setBackground(new java.awt.Color(240, 237, 248));
+        jnomeTurma.setBackground(new java.awt.Color(240, 237, 248));
+        jnomeTurma.addActionListener(this::jnomeTurmaActionPerformed);
 
-        jTextField2.setBackground(new java.awt.Color(240, 237, 248));
+        jdiasPrevistosTurma.setBackground(new java.awt.Color(240, 237, 248));
+        jdiasPrevistosTurma.addActionListener(this::jdiasPrevistosTurmaActionPerformed);
 
-        jComboBox1.setBackground(new java.awt.Color(91, 63, 140));
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Selecione", "ENSINO FUNDAMENTAL 1", "ENSINO FUNDAMENTAL 2", "ENSINO MÉDIO", "EJA" }));
+        jnivelEscolar.setBackground(new java.awt.Color(91, 63, 140));
+        jnivelEscolar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Selecione", "ENSINO FUNDAMENTAL 1", "ENSINO FUNDAMENTAL 2", "ENSINO MÉDIO", "EJA" }));
+        jnivelEscolar.addActionListener(this::jnivelEscolarActionPerformed);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(91, 63, 140));
@@ -65,21 +94,24 @@ public class panelCadastroTurma extends javax.swing.JPanel {
         jLabel5.setForeground(new java.awt.Color(91, 63, 140));
         jLabel5.setText("Nível escolar:");
 
-        jTextField3.setBackground(new java.awt.Color(240, 237, 248));
+        janoTurma.setBackground(new java.awt.Color(240, 237, 248));
+        janoTurma.addActionListener(this::janoTurmaActionPerformed);
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(91, 63, 140));
         jLabel6.setText("Dias previstos");
 
-        jComboBox3.setBackground(new java.awt.Color(91, 63, 140));
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Selecione", " " }));
+        jprofessorTurma.setBackground(new java.awt.Color(91, 63, 140));
+        jprofessorTurma.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { " Selecione", " " }));
+        jprofessorTurma.addActionListener(this::jprofessorTurmaActionPerformed);
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(91, 63, 140));
         jLabel7.setText("Profª responsável:");
 
-        jButton1.setBackground(new java.awt.Color(91, 63, 140));
-        jButton1.setText("salvar");
+        bSalvar.setBackground(new java.awt.Color(91, 63, 140));
+        bSalvar.setText("salvar");
+        bSalvar.addActionListener(this::bSalvarActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -90,25 +122,25 @@ public class panelCadastroTurma extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(148, 148, 148)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jnomeTurma, javax.swing.GroupLayout.PREFERRED_SIZE, 264, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(janoTurma, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel5)
                                     .addComponent(jLabel3)
-                                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jnivelEscolar, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(85, 85, 85)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jLabel6)
-                                    .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jprofessorTurma, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel7)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jTextField2)
+                                        .addComponent(jdiasPrevistosTurma)
                                         .addGap(16, 16, 16))))
                             .addComponent(jLabel2)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(235, 235, 235)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(bSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(197, 197, 197)
                         .addComponent(jLabel1)))
@@ -122,25 +154,25 @@ public class panelCadastroTurma extends javax.swing.JPanel {
                 .addGap(49, 49, 49)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jnomeTurma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(jLabel6))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(janoTurma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jdiasPrevistosTurma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel5)
                     .addComponent(jLabel7))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jnivelEscolar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jprofessorTurma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(96, 96, 96)
-                .addComponent(jButton1)
+                .addComponent(bSalvar)
                 .addContainerGap(98, Short.MAX_VALUE))
         );
 
@@ -162,11 +194,33 @@ public class panelCadastroTurma extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jnomeTurmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jnomeTurmaActionPerformed
+       
+    }//GEN-LAST:event_jnomeTurmaActionPerformed
+
+    private void janoTurmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_janoTurmaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_janoTurmaActionPerformed
+
+    private void jdiasPrevistosTurmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jdiasPrevistosTurmaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jdiasPrevistosTurmaActionPerformed
+
+    private void jnivelEscolarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jnivelEscolarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jnivelEscolarActionPerformed
+
+    private void jprofessorTurmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jprofessorTurmaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jprofessorTurmaActionPerformed
+
+    private void bSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bSalvarActionPerformed
+   
+    }//GEN-LAST:event_bSalvarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox3;
+    private javax.swing.JButton bSalvar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -174,8 +228,10 @@ public class panelCadastroTurma extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
+    private javax.swing.JTextField janoTurma;
+    private javax.swing.JTextField jdiasPrevistosTurma;
+    private javax.swing.JComboBox<String> jnivelEscolar;
+    private javax.swing.JTextField jnomeTurma;
+    private javax.swing.JComboBox<String> jprofessorTurma;
     // End of variables declaration//GEN-END:variables
 }
