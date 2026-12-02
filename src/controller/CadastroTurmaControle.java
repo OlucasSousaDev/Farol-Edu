@@ -1,48 +1,58 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package controller;
 
+import model.Turma;
 import persistencia.Feedback;
 import persistencia.TurmaTXT;
 import view.panelCadastroTurma;
+import javax.swing.DefaultComboBoxModel;
+import model.Professor;
+import persistencia.DadosDeExemplo;
 
+/**
+ *
+ * @author loren
+ */
 public class CadastroTurmaControle {
 
-    private final panelCadastroTurma cTurma;
-    private TurmaTXT turmaTXT;
-    public CadastroTurmaControle(panelCadastroTurma cTurma,TurmaTXT turmaTXT) {
-        this.cTurma = cTurma;
-        this.turmaTXT=turmaTXT;
-        cTurma.getBtnSalvar().addActionListener(e -> Salvar());
-    }
-
-    private void Salvar() {
-        String nome = cTurma.getTxtNome().getText();
-        String ano = cTurma.getTxtAno().getText();
-        String dias = cTurma.getTxtdias().getText();
-        String nivel = ((String) cTurma.getCbNivelEscolar().getSelectedItem()).trim();
-
-        if (nome.isBlank() || ano.isBlank() || dias.isBlank() || nivel.equals("Selecione")) {
-            Feedback.aviso(cTurma, "Preencha todos os campos.");
-            return;
+    private final panelCadastroTurma view;
+    private final TurmaTXT persistencia;
+public CadastroTurmaControle(panelCadastroTurma view, TurmaTXT persistencia) {
+        this.view = view;
+        this.persistencia = persistencia;
+        carregarProfessor();
+        view.getBtnSalvar().addActionListener(e -> salvar());
         }
+        private void carregarProfessor(){
+        DefaultComboBoxModel<String> modelo=    new DefaultComboBoxModel<>();
+        modelo.addElement("Selecione");
+        for (Professor p : DadosDeExemplo.professores()) {
+        modelo.addElement(p.getNome());
+        }
+        view.getCbProfessor().setModel(modelo);                                                                                                                                                                                                                                                                                                                                                 
+        }
+        private void salvar() {
+        String nome = view.getTxtNome().getText().trim();
+        String ano = view.getTxtAno().getText().trim();
+        String dias = view.getTxtdias().getText().trim();
+        String nivel = ((String) view.getCbNivelEscolar().getSelectedItem()).trim();
+        String professor = ((String) view.getCbProfessor().getSelectedItem()).trim();
 
-        try {
-            int diasPrevistos = Integer.parseInt(dias.trim());
-            turmaTXT().incluir(nome, ano, diasPrevistos, nivel);
-            Feedback.sucesso(cTurma, "Turma cadastrada!");
+        if (nome.isBlank() || ano.isBlank() || dias.isBlank()
+        || nivel.equals("Selecione") || professor.equals("Selecione")) {Feedback.aviso(view, "Preencha todos os campos.");
+        return;
+        }
+        try {                                                                                                                                                                                                                                                                                                                                                                                                                   
+            int aulas = Integer.parseInt(dias);
+            persistencia.incluir(new Turma(nome, ano, "", nivel, "", professor, aulas));
+            Feedback.sucesso(view, "Turma cadastrada!");
         } catch (NumberFormatException ex) {
-            Feedback.erro(cTurma, "Dias previstos deve ser um número.");
-        } catch()
-    }
-    public String getNome(String nome){
-    return nome;
-    }
-    public String getAno(String ano){
-        return ano;
-    }
-    public String getDias(String dias){ 
-        return dias;
-    }
-    public String getNivel(String nivel){
-        return nivel;
+            Feedback.erro(view, "Dias previstos deve ser um número.");
+        } catch (java.io.IOException ex) {
+            Feedback.erro(view, "Erro ao gravar o arquivo: " + ex.getMessage());
+        }
     }
 }

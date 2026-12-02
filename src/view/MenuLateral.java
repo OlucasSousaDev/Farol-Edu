@@ -150,7 +150,7 @@ private void navegar(String tela) {
     }//GEN-LAST:event_btnInicioActionPerformed
 
     private void btnTurmasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTurmasActionPerformed
-        // TODO add your handling code here:
+        
         navegar("turmas");
     }//GEN-LAST:event_btnTurmasActionPerformed
 

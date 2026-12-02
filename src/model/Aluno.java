@@ -18,8 +18,13 @@ public class Aluno {
     private int ocorrencias;
     private int frquencia;
     private double mediaBimestral;
+    private String telefone;
+    private int idTurma;
 
-    public Aluno( String matricula, String nomeCompleto, String nivelEscolar, String turno, String nomeResponsavel, String situacaoEmpregaticia, int ocorrencias, int frquencia, double mediaBimestral) {
+    public Aluno( String matricula, String nomeCompleto,
+            String nivelEscolar, String turno, String nomeResponsavel,
+            String situacaoEmpregaticia, int ocorrencias, int frquencia,
+            double mediaBimestral,String telefone, int idTurma) {
     
         this.matricula = matricula;
         this.nomeCompleto = nomeCompleto;
@@ -30,8 +35,15 @@ public class Aluno {
         this.ocorrencias = ocorrencias;
         this.frquencia = frquencia;
         this.mediaBimestral=mediaBimestral;
+        this.telefone=telefone;
+        this.idTurma=idTurma;
     }
-    
+    public Aluno(String matricula, String nomeCompleto, String nivelEscolar, String turno,
+             String nomeResponsavel, String situacaoEmpregaticia, int ocorrencias,
+             int frquencia, double mediaBimestral) {
+    this(matricula, nomeCompleto, nivelEscolar, turno, nomeResponsavel,
+         situacaoEmpregaticia, ocorrencias, frquencia, mediaBimestral, "", 0);
+}
     
 
     public String getMatricula() {
@@ -67,6 +79,12 @@ public class Aluno {
     }
     public double getMediaBimestral(){
         return mediaBimestral;
+    }
+    public String getTelefone(){
+        return telefone;
+    }
+    public int getIdTurma(){
+        return idTurma;
     }
     
     
@@ -104,6 +122,12 @@ public class Aluno {
     }
     public void setMediaBimestral(double mediaBimestral){
         this.mediaBimestral=mediaBimestral;
+    }
+    public void setTelefone(String telefone){
+        this.telefone=telefone;
+    }
+    public void setIdTurma(int idTurma){
+        this.idTurma=idTurma;
     }
     
     

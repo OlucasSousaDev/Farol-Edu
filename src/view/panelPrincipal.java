@@ -17,7 +17,8 @@ public class panelPrincipal extends javax.swing.JPanel {
     painelConteudo.setLayout(new java.awt.CardLayout());
     painelConteudo.add(new TelaInicio(), "inicio");
     painelConteudo.add(new panelCadastroTurma(), "cadastrarTurmas");
-    painelConteudo.add(new panelTurmas(), "turmas");
+    painelTurmas = new panelTurmas();
+    painelConteudo.add(painelTurmas, "turmas");
     painelConteudo.add(new AnaliseTurma(), "Analise");
     painelConteudo.add(new panelCadastroAluno(), "cadastrarAluno");
     
@@ -25,11 +26,24 @@ public class panelPrincipal extends javax.swing.JPanel {
     menuLateral1.setMenuListener(new MenuListener() {
         @Override
         public void aoNavegar(String tela) {
+            if (tela.equals("turmas")) {
+                recriarTurmas();
+            }
             java.awt.CardLayout cl = (java.awt.CardLayout) painelConteudo.getLayout();
             cl.show(painelConteudo, tela);
         }
     });
+}
+
+private panelTurmas painelTurmas = null;
+
+private void recriarTurmas() {
+    if (painelTurmas != null) {
+        painelConteudo.remove(painelTurmas);
     }
+    painelTurmas = new panelTurmas();   
+    painelConteudo.add(painelTurmas, "turmas");
+}
 
     /**
      * This method is called from within the constructor to initialize the form.

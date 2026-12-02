@@ -7,14 +7,19 @@ package view;
 /**
  *
  * @author luc4s
- */
+ */ 
+ import controller.TurmasControle;
+ import persistencia.LeitorTurmaTXT;
 public class panelTurmas extends javax.swing.JPanel {
 
     /**
      * Creates new form panelTurmas
      */
+    
     public panelTurmas() {
         initComponents();
+        new TurmasControle(this,new LeitorTurmaTXT());
+        
     }
 
     /**
@@ -28,15 +33,17 @@ public class panelTurmas extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tableTurmas = new javax.swing.JTable();
+        tabelaTurmas = new javax.swing.JTable();
         btnEditar = new javax.swing.JButton();
         btnAnalisar = new javax.swing.JButton();
         labelTitleTurmas = new javax.swing.JLabel();
 
         jPanel1.setBackground(new java.awt.Color(240, 237, 248));
 
-        tableTurmas.setBackground(new java.awt.Color(255, 255, 255));
-        tableTurmas.setModel(new javax.swing.table.DefaultTableModel(
+        tabelaTurmas.setBackground(new java.awt.Color(255, 255, 255));
+        tabelaTurmas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        tabelaTurmas.setForeground(new java.awt.Color(0, 0, 0));
+        tabelaTurmas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -55,7 +62,7 @@ public class panelTurmas extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(tableTurmas);
+        jScrollPane1.setViewportView(tabelaTurmas);
 
         btnEditar.setBackground(new java.awt.Color(46, 35, 70));
         btnEditar.setText("Editar");
@@ -121,13 +128,15 @@ public class panelTurmas extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-
+    public javax.swing.JTable getTabelaTurmas(){
+        return tabelaTurmas;
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnalisar;
     private javax.swing.JButton btnEditar;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel labelTitleTurmas;
-    private javax.swing.JTable tableTurmas;
+    private javax.swing.JTable tabelaTurmas;
     // End of variables declaration//GEN-END:variables
 }

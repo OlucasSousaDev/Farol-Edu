@@ -16,10 +16,14 @@ public class Turma {
     private String turno;
     private String profesorResponsavel;
     private int quantidadesAulasBimestral;
+    private int id;
 
-    //construtor
     
-    public Turma(String nome, String anoLetivo, String bimestre, String nivelEscolar, String turno, String profesorResponsavel, int quantidadesAulasBimestral) {
+    
+    public Turma(String nome, String anoLetivo,
+            String bimestre, String nivelEscolar,
+            String turno, String profesorResponsavel,
+            int quantidadesAulasBimestral, int id) {
         this.nome = nome;
         this.anoLetivo = anoLetivo;
         this.bimestre = bimestre;
@@ -27,9 +31,13 @@ public class Turma {
         this.turno = turno;
         this.profesorResponsavel = profesorResponsavel;
         this.quantidadesAulasBimestral=quantidadesAulasBimestral;
+        this.id=id;
     }
-    
-    //get
+    public Turma(String nome, String anoLetivo, String bimestre, String nivelEscolar,
+             String turno, String profesorResponsavel, int quantidadesAulasBimestral) {
+    this(nome, anoLetivo, bimestre, nivelEscolar, turno, profesorResponsavel,
+         quantidadesAulasBimestral, 0);
+}
     
     public String getNome() {
         return nome;
@@ -57,8 +65,11 @@ public class Turma {
     public int getQuantidadesAulasBimestral(){
         return quantidadesAulasBimestral;
     }
+    public int getId(){
+        return id;
+    }
 
-    //set
+    
 
     public void setNome(String nome) {
         this.nome = nome;
@@ -85,6 +96,9 @@ public class Turma {
     }
     public void setQuantidadesAulasBimestral(int quantidadesAulasBimestral){
     this.quantidadesAulasBimestral=quantidadesAulasBimestral;
+    }
+    public void setId(int id){
+    this.id=id;
     }
     
     

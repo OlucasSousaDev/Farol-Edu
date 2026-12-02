@@ -8,6 +8,7 @@ package view;
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
 import controller.CadastroTurmaControle;
+import persistencia.TurmaTXT;
 
 /**
  *
@@ -20,7 +21,7 @@ public class panelCadastroTurma extends javax.swing.JPanel {
      */
     public panelCadastroTurma() {
     initComponents();
-    new CadastroTurmaControle(this);
+    new CadastroTurmaControle(this, new TurmaTXT());
 
 }
     public javax.swing.JTextField getTxtNome(){
