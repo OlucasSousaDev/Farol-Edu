@@ -49,30 +49,27 @@ private void navegar(String tela) {
         btnInicio = new javax.swing.JButton();
         btnCadastroTurmas = new javax.swing.JButton();
         btnTurmas = new javax.swing.JButton();
-        btnAnalise = new javax.swing.JButton();
         btnSair = new javax.swing.JButton();
         lblTituloMenu = new javax.swing.JLabel();
-        btnCadastroAluno = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(46, 35, 70));
 
         jPanel1.setBackground(new java.awt.Color(46, 35, 70));
 
         btnInicio.setBackground(new java.awt.Color(91, 63, 140));
+        btnInicio.setForeground(new java.awt.Color(255, 255, 255));
         btnInicio.setText("início");
         btnInicio.addActionListener(this::btnInicioActionPerformed);
 
         btnCadastroTurmas.setBackground(new java.awt.Color(91, 63, 140));
+        btnCadastroTurmas.setForeground(new java.awt.Color(255, 255, 255));
         btnCadastroTurmas.setText("cadastro de turmas");
         btnCadastroTurmas.addActionListener(this::btnCadastroTurmasActionPerformed);
 
         btnTurmas.setBackground(new java.awt.Color(91, 63, 140));
+        btnTurmas.setForeground(new java.awt.Color(255, 255, 255));
         btnTurmas.setText("turmas");
         btnTurmas.addActionListener(this::btnTurmasActionPerformed);
-
-        btnAnalise.setBackground(new java.awt.Color(91, 63, 140));
-        btnAnalise.setText("análise de turmas");
-        btnAnalise.addActionListener(this::btnAnaliseActionPerformed);
 
         btnSair.setBackground(new java.awt.Color(153, 153, 153));
         btnSair.setText("sair");
@@ -81,47 +78,40 @@ private void navegar(String tela) {
         lblTituloMenu.setFont(new java.awt.Font("Montserrat ExtraBold", 0, 18)); // NOI18N
         lblTituloMenu.setText("FarolEdu");
 
-        btnCadastroAluno.setBackground(new java.awt.Color(91, 63, 140));
-        btnCadastroAluno.setText("cadastro aluno");
-        btnCadastroAluno.addActionListener(this::btnCadastroAlunoActionPerformed);
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnAnalise, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnCadastroTurmas))
-                    .addComponent(btnTurmas, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnInicio, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnSair, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnCadastroAluno, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnTurmas, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnInicio, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnSair, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnCadastroTurmas)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(34, 34, 34)
+                .addGap(24, 24, 24)
                 .addComponent(lblTituloMenu)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(65, 65, 65)
+                .addGap(64, 64, 64)
                 .addComponent(lblTituloMenu)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 104, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 138, Short.MAX_VALUE)
                 .addComponent(btnInicio)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(btnTurmas)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(btnCadastroTurmas)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnAnalise)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnCadastroAluno)
-                .addGap(121, 121, 121)
+                .addGap(146, 146, 146)
                 .addComponent(btnSair)
                 .addGap(42, 42, 42))
         );
@@ -144,40 +134,28 @@ private void navegar(String tela) {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
-        
-        navegar("inicio");
-    }//GEN-LAST:event_btnInicioActionPerformed
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_btnSairActionPerformed
 
     private void btnTurmasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTurmasActionPerformed
-        
+
         navegar("turmas");
     }//GEN-LAST:event_btnTurmasActionPerformed
 
     private void btnCadastroTurmasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastroTurmasActionPerformed
         // TODO add your handling code here:
         navegar("cadastrarTurmas");
-        
+
     }//GEN-LAST:event_btnCadastroTurmasActionPerformed
 
-    private void btnAnaliseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnaliseActionPerformed
-        // TODO add your handling code here:
-        navegar("Analise");
-    }//GEN-LAST:event_btnAnaliseActionPerformed
+    private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
 
-    private void btnCadastroAlunoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastroAlunoActionPerformed
-        // TODO add your handling code here:
-        navegar("cadastrarAluno");
-    }//GEN-LAST:event_btnCadastroAlunoActionPerformed
-
-    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
-      System.exit(0);
-    }//GEN-LAST:event_btnSairActionPerformed
+        navegar("inicio");
+    }//GEN-LAST:event_btnInicioActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAnalise;
-    private javax.swing.JButton btnCadastroAluno;
     private javax.swing.JButton btnCadastroTurmas;
     private javax.swing.JButton btnInicio;
     private javax.swing.JButton btnSair;

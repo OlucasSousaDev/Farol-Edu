@@ -9,18 +9,41 @@ package view;
  * @author luc4s
  */ 
  import controller.TurmasControle;
+import model.Turma;
  import persistencia.LeitorTurmaTXT;
+import persistencia.NavegacaoTurmaListener;
 public class panelTurmas extends javax.swing.JPanel {
 
     /**
      * Creates new form panelTurmas
      */
-    
-    public panelTurmas() {
-        initComponents();
-        new TurmasControle(this,new LeitorTurmaTXT());
-        
+   
+private TurmasControle controle;
+private NavegacaoTurmaListener listener;
+
+
+
+// método para o frame entregar o listener (perto do getTabelaTurmas)
+public void setListener(NavegacaoTurmaListener listener) {
+    this.listener = listener;
+}
+
+// no actionPerformed do botão Cadastrar aluno
+private void btnCadastrarAlunoActionPerformed(java.awt.event.ActionEvent evt) {
+    Turma turma = controle.getTurmaDaLinha(tabelaTurmas.getSelectedRow());
+    if (turma == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Selecione uma turma.");
+        return;
     }
+    if (listener != null) {
+        listener.aoCadastrarAluno(turma);
+    }
+}
+public panelTurmas() {
+    initComponents();
+    controle = new TurmasControle(this, new LeitorTurmaTXT());
+    btnAnalisar1.addActionListener(evt -> btnCadastrarAlunoActionPerformed(evt));
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -37,6 +60,8 @@ public class panelTurmas extends javax.swing.JPanel {
         btnEditar = new javax.swing.JButton();
         btnAnalisar = new javax.swing.JButton();
         labelTitleTurmas = new javax.swing.JLabel();
+        btnAnalisar1 = new javax.swing.JButton();
+        btnAnalisar2 = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(240, 237, 248));
 
@@ -65,15 +90,25 @@ public class panelTurmas extends javax.swing.JPanel {
         jScrollPane1.setViewportView(tabelaTurmas);
 
         btnEditar.setBackground(new java.awt.Color(46, 35, 70));
+        btnEditar.setForeground(new java.awt.Color(255, 255, 255));
         btnEditar.setText("Editar");
 
         btnAnalisar.setBackground(new java.awt.Color(46, 35, 70));
+        btnAnalisar.setForeground(new java.awt.Color(255, 255, 255));
         btnAnalisar.setText("Analisar");
 
         labelTitleTurmas.setBackground(new java.awt.Color(46, 35, 70));
         labelTitleTurmas.setFont(new java.awt.Font("Montserrat", 1, 24)); // NOI18N
         labelTitleTurmas.setForeground(new java.awt.Color(46, 35, 70));
         labelTitleTurmas.setText("Turmas cadastradas");
+
+        btnAnalisar1.setBackground(new java.awt.Color(46, 35, 70));
+        btnAnalisar1.setForeground(new java.awt.Color(255, 255, 255));
+        btnAnalisar1.setText("Cadastrar aluno");
+
+        btnAnalisar2.setBackground(new java.awt.Color(46, 35, 70));
+        btnAnalisar2.setForeground(new java.awt.Color(255, 255, 255));
+        btnAnalisar2.setText("Excluir");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -84,13 +119,16 @@ public class panelTurmas extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(20, 20, 20)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 543, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(200, 200, 200)
-                                .addComponent(btnEditar)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnAnalisar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 543, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(31, 31, 31)
+                                .addComponent(btnAnalisar, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnAnalisar2, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnAnalisar1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(168, 168, 168)
                         .addComponent(labelTitleTurmas)))
@@ -105,8 +143,10 @@ public class panelTurmas extends javax.swing.JPanel {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEditar)
-                    .addComponent(btnAnalisar))
+                    .addComponent(btnAnalisar1)
+                    .addComponent(btnAnalisar2)
+                    .addComponent(btnAnalisar)
+                    .addComponent(btnEditar))
                 .addGap(49, 49, 49))
         );
 
@@ -133,6 +173,8 @@ public class panelTurmas extends javax.swing.JPanel {
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnalisar;
+    private javax.swing.JButton btnAnalisar1;
+    private javax.swing.JButton btnAnalisar2;
     private javax.swing.JButton btnEditar;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
