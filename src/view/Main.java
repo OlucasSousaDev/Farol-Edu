@@ -4,17 +4,22 @@
  */
 package view;
 
-/**
- *
- * @author loren
- */
 public class Main {
+
     public static void main(String[] args) {
-    javax.swing.JFrame janela = new javax.swing.JFrame("FarolEdu");
-    janela.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-    janela.setContentPane(new panelPrincipal());
-    janela.setSize(900, 600);
-    janela.setLocationRelativeTo(null);
-    janela.setVisible(true);
-}
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+
+        java.awt.EventQueue.invokeLater(() -> {
+            new Login().setVisible(true);
+        });
+    }
 }

@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import  controller.ValidacaoLogin;
+import persistencia.Feedback;
+import  controller.ControleLogin;
 
 /**
  *
@@ -16,12 +17,12 @@ public class Login extends javax.swing.JFrame {
     /**
      * Creates new form Login
      */
-    private ValidacaoLogin validacao;
+    private ControleLogin validacao;
 
     
     public Login() {
         initComponents();
-        validacao= new ValidacaoLogin(this);
+        validacao= new ControleLogin(this);
         
     }
     
@@ -219,7 +220,7 @@ public class Login extends javax.swing.JFrame {
         janela.setVisible(true);
         this.dispose();
 
-    } catch (ValidacaoLogin.LoginInvalidoException e) {
+    } catch (ControleLogin.LoginInvalidoException e) {
         Feedback.erro(this, e.getMessage());
     }
     }//GEN-LAST:event_BentrarLoginActionPerformed

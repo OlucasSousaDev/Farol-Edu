@@ -4,6 +4,8 @@
  */
 package view;
 
+import persistencia.MenuListener;
+
 
 
 
@@ -74,6 +76,7 @@ private void navegar(String tela) {
 
         btnSair.setBackground(new java.awt.Color(153, 153, 153));
         btnSair.setText("sair");
+        btnSair.addActionListener(this::btnSairActionPerformed);
 
         lblTituloMenu.setFont(new java.awt.Font("Montserrat ExtraBold", 0, 18)); // NOI18N
         lblTituloMenu.setText("FarolEdu");
@@ -142,12 +145,12 @@ private void navegar(String tela) {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
-        TelaInicio telainicio= new TelaInicio();
+        
         navegar("inicio");
     }//GEN-LAST:event_btnInicioActionPerformed
 
     private void btnTurmasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTurmasActionPerformed
-        // TODO add your handling code here:
+        
         navegar("turmas");
     }//GEN-LAST:event_btnTurmasActionPerformed
 
@@ -166,6 +169,10 @@ private void navegar(String tela) {
         // TODO add your handling code here:
         navegar("cadastrarAluno");
     }//GEN-LAST:event_btnCadastroAlunoActionPerformed
+
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+      System.exit(0);
+    }//GEN-LAST:event_btnSairActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

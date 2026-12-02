@@ -1,4 +1,4 @@
-/*
+    /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
@@ -13,9 +13,24 @@ public class CardTurma extends javax.swing.JPanel {
     /**
      * Creates new form CardTurma
      */
-    public CardTurma() {
+     public CardTurma() {
         initComponents();
     }
+    public javax.swing.JLabel getLblNomeTurma() {
+    return tituloTurma;
+}
+
+public javax.swing.JLabel getLblAno() {
+    return anoTurma;
+}
+
+public javax.swing.JButton getBtnEditar() {
+    return btnEditarDados;
+}
+
+public javax.swing.JButton getBtnAnalisar() {
+    return btnAnalisarTurma;
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
