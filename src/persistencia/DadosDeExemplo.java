@@ -10,16 +10,22 @@ import model.Turma;
 
 public class DadosDeExemplo {
 
-    public static List<Aluno> alunos() {
-        List<Aluno> lista = new ArrayList<>();
-        lista.add(new Aluno("2024001", "Ana Souza Lima", "Médio", "Manhã",
-                            "Carla Lima", "Desempregado", 0, 38, 8.5));
-        lista.add(new Aluno("2024002", "Bruno Alves Costa", "Médio", "Manhã",
-                            "Paulo Costa", "Empregado", 4, 28, 5.0));
-        lista.add(new Aluno("2024003", "Carla Mendes", "Médio", "Tarde",
-                            "Rita Mendes", "Desempregado", 1, 33, 6.5));
-        return lista;
-    }
+ public static List<Aluno> alunos() {
+    List<Aluno> lista = new ArrayList<>();
+
+    Aluno a1 = new Aluno("2024001", "Ana Souza Lima", 8.5, 38, 1);
+
+    Aluno a2 = new Aluno("2024002", "Bruno Alves Costa", 5.0, 28, 1);
+    a2.setOcorrencias(4);
+
+    Aluno a3 = new Aluno("2024003", "Carla Mendes", 6.5, 33, 2);
+    a3.setOcorrencias(1);
+
+    lista.add(a1);
+    lista.add(a2);
+    lista.add(a3);
+    return lista;
+}
 
     public static List<Turma> turmas() {
         List<Turma> lista = new ArrayList<>();

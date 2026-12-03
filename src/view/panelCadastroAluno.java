@@ -4,17 +4,28 @@
  */
 package view;
 
+import model.Turma;
+import persistencia.NavegacaoTurmaListener;
+
 /**
  *
  * @author luc4s
  */
 public class panelCadastroAluno extends javax.swing.JPanel {
 
+    private Turma turma;
+    private NavegacaoTurmaListener listener;
+
     /**
      * Creates new form panelCadastroAluno
      */
     public panelCadastroAluno() {
         initComponents();
+        jButton2.addActionListener(evt -> {
+            if (listener != null) {
+                listener.aoVoltarParaTurmas();
+            }
+        });
     }
 
     /**
@@ -157,4 +168,17 @@ public class panelCadastroAluno extends javax.swing.JPanel {
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
     // End of variables declaration//GEN-END:variables
+
+public void setTurma(Turma turma) {
+    this.turma = turma;
+    jLabel1.setText("Cadastro Aluno - " + turma.getNome());
+    jTextField1.setText("");
+    jTextField2.setText("");
+    jTextField3.setText("");
+    jTextField4.setText("");
+}
+
+public void setListener(NavegacaoTurmaListener listener) {
+    this.listener = listener;
+}
 }

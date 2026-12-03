@@ -76,6 +76,7 @@ private void navegar(String tela) {
         btnSair.addActionListener(this::btnSairActionPerformed);
 
         lblTituloMenu.setFont(new java.awt.Font("Montserrat ExtraBold", 0, 18)); // NOI18N
+        lblTituloMenu.setForeground(new java.awt.Color(255, 255, 255));
         lblTituloMenu.setText("FarolEdu");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);

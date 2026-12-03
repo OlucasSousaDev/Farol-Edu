@@ -6,11 +6,41 @@ package view;
 
 import persistencia.MenuListener;
 
+import model.Turma;
+import persistencia.MenuListener;
+import persistencia.NavegacaoTurmaListener;
+
+public class panelPrincipal extends javax.swing.JPanel implements NavegacaoTurmaListener {
+
 /**
  *
  * @author luc4s
  */
-public class panelPrincipal extends javax.swing.JPanel {
+    @Override
+public void aoCadastrarAluno(Turma turma) {
+    painelCadastroAluno.setTurma(turma);
+    java.awt.CardLayout cl = (java.awt.CardLayout) painelConteudo.getLayout();
+    cl.show(painelConteudo, "cadastrarAluno");
+}
+
+@Override
+public void aoVoltarParaTurmas() {
+    recriarTurmas();
+    java.awt.CardLayout cl = (java.awt.CardLayout) painelConteudo.getLayout();
+    cl.show(painelConteudo, "turmas");
+}
+
+@Override
+public void aoEditar(Turma turma) {
+    // próxima etapa
+}
+
+@Override
+public void aoAnalisar(Turma turma) {
+    // próxima etapa
+}
+    
+
 
     public panelPrincipal() {
         initComponents();
@@ -18,9 +48,12 @@ public class panelPrincipal extends javax.swing.JPanel {
     painelConteudo.add(new TelaInicio(), "inicio");
     painelConteudo.add(new panelCadastroTurma(), "cadastrarTurmas");
     painelTurmas = new panelTurmas();
+    painelTurmas.setListener(this);
     painelConteudo.add(painelTurmas, "turmas");
     painelConteudo.add(new AnaliseTurma(), "Analise");
-    painelConteudo.add(new panelCadastroAluno(), "cadastrarAluno");
+   painelCadastroAluno = new panelCadastroAluno();
+   painelCadastroAluno.setListener(this);
+   painelConteudo.add(painelCadastroAluno, "cadastrarAluno");
     
     
     menuLateral1.setMenuListener(new MenuListener() {
@@ -36,12 +69,14 @@ public class panelPrincipal extends javax.swing.JPanel {
 }
 
 private panelTurmas painelTurmas = null;
+private panelCadastroAluno painelCadastroAluno;
 
 private void recriarTurmas() {
     if (painelTurmas != null) {
         painelConteudo.remove(painelTurmas);
     }
-    painelTurmas = new panelTurmas();   
+    painelTurmas = new panelTurmas();
+    painelTurmas.setListener(this);
     painelConteudo.add(painelTurmas, "turmas");
 }
 
