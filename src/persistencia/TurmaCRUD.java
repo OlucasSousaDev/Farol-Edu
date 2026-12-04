@@ -12,11 +12,9 @@ import model.Turma;
  * @author luc4s
  */
 public interface TurmaCRUD {
-    
-   void incluir(Turma turma) throws PersistenciaException;
-   void consultar(int id) throws PersistenciaException;
-   void alterar(Turma turma) throws PersistenciaException;
-   void excluir(int id) throws PersistenciaException;
-   List<Turma> listagem() throws PersistenciaException;
-   
+    public void incluir(Turma turma) throws PersistenciaException;
+    public Turma consultar(int id) throws PersistenciaException;
+    public void alterar(Turma turma) throws PersistenciaException;
+    public void excluir(int id) throws PersistenciaException;
+    public List<Turma> listagem() throws PersistenciaException;
 }
