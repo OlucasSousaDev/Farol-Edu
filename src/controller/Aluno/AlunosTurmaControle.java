@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package controller;
+package controller.Aluno;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -11,18 +11,16 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.Aluno;
+import persistencia.SessaoUsuario;
 import model.Turma;
 import persistencia.Aluno.AlunoCRUD;
 import persistencia.Aluno.AlunoTXT;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoAlunoListener;
 import persistencia.PersistenciaException;
-import view.alunosTurma;
+import service.ClassificacaoService;
+import view.Turma.alunosTurma;
 
-/**
- *
- * @author Eryck
- */
 public class AlunosTurmaControle {
 
     private final alunosTurma view;
@@ -60,10 +58,16 @@ public class AlunosTurmaControle {
         try {
             alunosCarregados = persistencia.listagemPorTurma(turmaAtual.getId());
             for (Aluno a : alunosCarregados) {
+                ClassificacaoService service = new ClassificacaoService(a, turmaAtual);
+                String statusFarol = service.classificacao();
+                double freqPercentual = service.calcularPercentualFrequencia();
+
                 modelo.addRow(new Object[]{
                     a.getNomeCompleto(),
-                    a.getMediaBimestral(),
-                    a.getFrquencia() + "%"
+                    String.format("%.1f", a.getMediaBimestral()),
+                    String.format("%.0f%%", freqPercentual),
+                    a.getOcorrencias(),
+                    statusFarol
                 });
             }
         } catch (PersistenciaException ex) {
@@ -101,6 +105,10 @@ public class AlunosTurmaControle {
     }
 
     private void excluirSelecionado() {
+        if (SessaoUsuario.bloquearSeProfessor(view, "excluir alunos")) {
+            return;
+        }
+
         int linha = view.getTableAlunos().getSelectedRow();
         if (linha < 0 || linha >= alunosCarregados.size()) {
             Feedback.erro(view, "Selecione um aluno na tabela para excluir.");

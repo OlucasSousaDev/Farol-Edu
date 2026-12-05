@@ -1,10 +1,15 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package controller;
 
 import java.util.List;
 import model.Professor;
 import model.Secretaria;
+import persistencia.SessaoUsuario;
 import persistencia.DadosDeExemplo;
-import view.Login;
+import view.Principal.Login;
 
 public class ControleLogin {
     private Login login;
@@ -35,6 +40,7 @@ public class ControleLogin {
             List<Professor> professores = DadosDeExemplo.professores();
             for (Professor p : professores) {
                 if (p.getUser().equals(user) && p.getPassword().equals(senha)) {
+                    SessaoUsuario.setPerfilLogado("Professor");
                     return true;
                 }
             }
@@ -42,6 +48,7 @@ public class ControleLogin {
             List<Secretaria> secretarias = DadosDeExemplo.secretarias();
             for (Secretaria s : secretarias) {
                 if (s.getUser().equals(user) && s.getPassword().equals(senha)) {
+                    SessaoUsuario.setPerfilLogado("Secretaria");
                     return true;
                 }
             }

@@ -4,23 +4,28 @@
  */
 package controller;
 
+import controller.Turma.EditarTurmaControle;
+import controller.Aluno.EditarAlunoControle;
+import controller.Aluno.CadastroAlunoControle;
+import controller.Aluno.AlunosTurmaControle;
 import java.awt.CardLayout;
 import javax.swing.JPanel;
 import model.Aluno;
+import persistencia.SessaoUsuario;
 import model.Turma;
 import persistencia.Listener.MenuListener;
 import persistencia.Listener.NavegacaoAlunoListener;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.Turma.TurmaTXT;
-import view.AnaliseTurma;
-import view.EditarAluno;
-import view.EditarTurma;
-import view.TelaInicio;
-import view.alunosTurma;
-import view.panelCadastroAluno;
-import view.panelCadastroTurma;
-import view.panelPrincipal;
-import view.panelTurmas;
+import view.Turma.AnaliseTurma;
+import view.Aluno.EditarAluno;
+import view.Turma.EditarTurma;
+import view.Principal.TelaInicio;
+import view.Turma.alunosTurma;
+import view.Aluno.panelCadastroAluno;
+import view.Turma.panelCadastroTurma;
+import view.Principal.panelPrincipal;
+import view.Turma.panelTurmas;
 
 /**
  *
@@ -90,6 +95,10 @@ public class PrincipalControle {
         view.getMenuLateral().setMenuListener(new MenuListener() {
             @Override
             public void aoNavegar(String tela) {
+                if ("cadastrarTurmas".equals(tela)
+                        && SessaoUsuario.bloquearSeProfessor(view, "cadastrar turmas")) {
+                    return;
+                }
                 recriarTela(tela);
                 mostrarTela(tela);
             }
@@ -100,12 +109,18 @@ public class PrincipalControle {
         navegacaoTurma = new NavegacaoTurmaListener() {
             @Override
             public void aoCadastrarAluno(Turma turma) {
+                if (SessaoUsuario.bloquearSeProfessor(view, "cadastrar alunos")) {
+                    return;
+                }
                 cadastroAlunoControle.carregarTurma(turma);
                 mostrarTela("cadastrarAluno");
             }
 
             @Override
             public void aoEditar(Turma turma) {
+                if (SessaoUsuario.bloquearSeProfessor(view, "editar ou excluir turmas")) {
+                    return;
+                }
                 editarTurmaControle.carregarTurma(turma);
                 mostrarTela("editarTurma");
             }

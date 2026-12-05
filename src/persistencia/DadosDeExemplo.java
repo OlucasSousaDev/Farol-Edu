@@ -39,7 +39,7 @@ public class DadosDeExemplo {
 
     public static List<Secretaria> secretarias() {
         List<Secretaria> lista = new ArrayList<>();
-        lista.add(new Secretaria("secretaria", "1234"));
+        lista.add(new Secretaria("S", "1234"));
         return lista;
     }
    

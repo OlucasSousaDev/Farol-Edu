@@ -2,12 +2,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package view;
+package view.Turma;
 
 
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
-import controller.CadastroTurmaControle;
+import controller.Turma.CadastroTurmaControle;
 import persistencia.Turma.TurmaTXT;
 
 /**

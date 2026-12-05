@@ -11,55 +11,55 @@ import model.Turma;
  *
  * @author luc4s
  */
-
 public class ClassificacaoService {
-    private Aluno aluno;
-    private Turma turma;
-    private double media=0;
-    private int frequencia=0;
-    private int ocorrencias=0;
-    private int numeroDeAlertas=0;
-    public ClassificacaoService(Aluno aluno,Turma turma,int numeroDeAlerta ){
-        this.aluno=aluno;
-        this.turma=turma;
-        this.media=aluno.getMediaBimestral();
-        this.frequencia=aluno.getFrquencia();
-        this.ocorrencias=aluno.getOcorrencias();
-        this.numeroDeAlertas=numeroDeAlerta;
-        }
-    
-        private double frequenciaCalculo(int frequencia) {
-        double frequenciaCalculada =((double) frequencia / turma.getQuantidadesAulasBimestral()) * 100;
-        return frequenciaCalculada;
-        }
-        
-        public String classificacao() {
-    double freq = frequenciaCalculo(frequencia);
-    numeroDeAlertas = 0;
 
-    if (media < 6) {
-        numeroDeAlertas++;
-    }
-    if (freq 
-             < 75) {
-        numeroDeAlertas++;
-    }
-    if (ocorrencias > 2) {
-        numeroDeAlertas++;
+    private final Aluno aluno;
+    private final Turma turma;
+    private final double media;
+    private final int frequencia;
+    private final int ocorrencias;
+    private int numeroDeAlertas;
+
+    public ClassificacaoService(Aluno aluno, Turma turma) {
+        this.aluno = aluno;
+        this.turma = turma;
+        this.media = aluno.getMediaBimestral();
+        this.frequencia = aluno.getFrquencia();
+        this.ocorrencias = aluno.getOcorrencias();
+        this.numeroDeAlertas = 0;
     }
 
-    if (numeroDeAlertas == 0) {
-        return "Boa";
-    } else if (numeroDeAlertas == 1) {
-        return "normal";
-    } else if (numeroDeAlertas == 2) {
-        return "Alerta";
-    } else {
-        return "Crítico";
-    }
-}
-        
-        public int getNumerodeAlertas(int numeroDeAlertas){
-            return numeroDeAlertas;
+    public double calcularPercentualFrequencia() {
+        int totalAulas = (turma != null) ? turma.getQuantidadesAulasBimestral() : 0;
+        if (totalAulas <= 0) {
+            return frequencia;
         }
+        return ((double) frequencia / totalAulas) * 100.0;
+    }
+
+    public String classificacao() {
+        double freq = calcularPercentualFrequencia();
+        numeroDeAlertas = 0;
+
+        if (media < 6.0) {
+            numeroDeAlertas++;
+        }
+        if (freq < 75.0) {
+            numeroDeAlertas++;
+        }
+
+        numeroDeAlertas += ocorrencias;
+
+        if (numeroDeAlertas == 0) {
+            return "<html><font color='green'><b>Normal</b></font></html>";
+        } else if (numeroDeAlertas == 1) {
+            return "<html><font color='orange'><b>Alerta</b></font></html>";
+        } else {
+            return "<html><font color='red'><b>Crítico</b></font></html>";
+        }
+    }
+
+    public int getNumeroDeAlertas() {
+        return numeroDeAlertas;
+    }
 }

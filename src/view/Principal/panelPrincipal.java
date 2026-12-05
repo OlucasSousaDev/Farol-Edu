@@ -2,8 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package view;
+package view.Principal;
 
+import view.Principal.MenuLateral;
 import controller.PrincipalControle;
 import javax.swing.JPanel;
 
@@ -37,7 +38,7 @@ public class panelPrincipal extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        menuLateral1 = new view.MenuLateral();
+        menuLateral1 = new view.Principal.MenuLateral();
         painelConteudo = new javax.swing.JPanel();
 
         setLayout(new java.awt.BorderLayout());
@@ -85,7 +86,7 @@ public class panelPrincipal extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel jPanel1;
-    private view.MenuLateral menuLateral1;
+    private view.Principal.MenuLateral menuLateral1;
     private javax.swing.JPanel painelConteudo;
     // End of variables declaration//GEN-END:variables
 }   

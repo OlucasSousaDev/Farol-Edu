@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package controller;
+package controller.Aluno;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -13,7 +13,7 @@ import persistencia.Aluno.AlunoTXT;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
-import view.panelCadastroAluno;
+import view.Aluno.panelCadastroAluno;
 
 /**
  *
@@ -78,6 +78,15 @@ public class CadastroAlunoControle {
         try {
             double media = Double.parseDouble(mediaStr);
             int frequencia = Integer.parseInt(freqStr);
+
+            if (media < 0 || media > 10) {
+                Feedback.erro(view, "A média deve estar entre 0 e 10.");
+                return;
+            }
+            if (frequencia < 0) {
+                Feedback.erro(view, "A frequência não pode ser negativa.");
+                return;
+            }
 
             Aluno novoAluno = new Aluno(
                 matricula,

@@ -2,15 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package view;
+package view.Principal;
 
 import persistencia.Listener.MenuListener;
+import javax.swing.SwingUtilities;
+import persistencia.SessaoUsuario;
 
 
 
 
-
-/**
+/** 
  *
  * @author luc4s
  */
@@ -135,7 +136,12 @@ private void navegar(String tela) {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
-        System.exit(0);
+       SessaoUsuario.setPerfilLogado("");
+        new Login().setVisible(true);
+        java.awt.Window janela = SwingUtilities.getWindowAncestor(this);
+        if (janela != null) {
+            janela.dispose();
+        }
     }//GEN-LAST:event_btnSairActionPerformed
 
     private void btnTurmasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTurmasActionPerformed

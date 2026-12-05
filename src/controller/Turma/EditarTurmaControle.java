@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package controller;
+package controller.Turma;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,7 +14,7 @@ import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
 import persistencia.Turma.TurmaCRUD;
-import view.EditarTurma;
+import view.Turma.EditarTurma;
 
 /**
  *

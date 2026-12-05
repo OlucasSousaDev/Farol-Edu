@@ -2,17 +2,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package controller;
+package controller.Turma;
 
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
+import persistencia.SessaoUsuario;
 import model.Turma;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
 import persistencia.Turma.TurmaCRUD;
-import view.panelTurmas;
+import view.Turma.panelTurmas;
 
 /**
  *
@@ -65,6 +66,9 @@ public class TurmasControle {
     }
 
     public void editarSelecionada() {
+        if (SessaoUsuario.bloquearSeProfessor(painel, "editar turmas")) {
+            return;
+        }
         Turma turma = obterTurmaSelecionada();
         if (turma != null && listener != null) {
             listener.aoEditar(turma);
@@ -79,6 +83,9 @@ public class TurmasControle {
     }
 
     public void cadastrarAlunoNaSelecionada() {
+        if (SessaoUsuario.bloquearSeProfessor(painel, "cadastrar alunos")) {
+            return;
+        }
         Turma turma = obterTurmaSelecionada();
         if (turma != null && listener != null) {
             listener.aoCadastrarAluno(turma);
@@ -86,6 +93,9 @@ public class TurmasControle {
     }
 
     public void excluirSelecionada() {
+        if (SessaoUsuario.bloquearSeProfessor(painel, "excluir turmas")) {
+            return;
+        }
         Turma turma = obterTurmaSelecionada();
         if (turma == null) {
             return;

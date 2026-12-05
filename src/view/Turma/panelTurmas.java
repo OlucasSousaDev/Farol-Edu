@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package view;
+package view.Turma;
 
 /**
  *
  * @author luc4s
  */ 
- import controller.TurmasControle;
+ import controller.Turma.TurmasControle;
 import model.Turma;
  import persistencia.Turma.LeitorTurmaTXT;
 import persistencia.Listener.NavegacaoTurmaListener;
@@ -74,7 +74,7 @@ public void recarregarTabela() {
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                true, true, true, false
+                false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {

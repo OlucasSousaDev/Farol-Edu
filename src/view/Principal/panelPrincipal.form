@@ -54,7 +54,7 @@
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="view.MenuLateral" name="menuLateral1">
+        <Component class="view.Principal.MenuLateral" name="menuLateral1">
         </Component>
         <Container class="javax.swing.JPanel" name="painelConteudo">
           <Properties>

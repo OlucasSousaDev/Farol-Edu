@@ -2,16 +2,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package controller;
+package controller.Turma;
 
 import javax.swing.DefaultComboBoxModel;
 import model.Professor;
+import persistencia.SessaoUsuario;
 import model.Turma;
 import persistencia.DadosDeExemplo;
 import persistencia.Feedback;
 import persistencia.PersistenciaException;
 import persistencia.Turma.TurmaCRUD;
-import view.panelCadastroTurma;
+import view.Turma.panelCadastroTurma;
 
 /**
  *
@@ -44,6 +45,10 @@ public class CadastroTurmaControle {
     }
 
     private void salvar() {
+        if (SessaoUsuario.bloquearSeProfessor(view, "cadastrar turmas")) {
+            return;
+        }
+
         String nome = view.getTxtNome().getText().trim();
         String ano = view.getTxtAno().getText().trim();
         String dias = view.getTxtdias().getText().trim();
