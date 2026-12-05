@@ -22,6 +22,15 @@ public class Login extends javax.swing.JFrame {
     
     public Login() {
         initComponents();
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/view/midia/icon.barra.png")).getImage());
+        javax.swing.ImageIcon logoOriginal = new javax.swing.ImageIcon(
+        getClass().getResource("/view/midia/farol_edu_sem_fundo1.png")
+);
+java.awt.Image imgRedimensionada = logoOriginal.getImage().getScaledInstance(
+        160, 60, java.awt.Image.SCALE_SMOOTH
+);
+jLabel1.setText("");
+jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
         validacao= new ControleLogin(this);
         
     }
@@ -213,6 +222,7 @@ public class Login extends javax.swing.JFrame {
 
         Feedback.sucesso(this, "Sucesso!");
         javax.swing.JFrame janela = new javax.swing.JFrame("FarolEdu");
+        janela.setIconImage(new javax.swing.ImageIcon(getClass().getResource("/view/midia/icon.barra.png")).getImage());
         janela.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
         janela.setContentPane(new panelPrincipal());
         janela.setSize(900, 600);
