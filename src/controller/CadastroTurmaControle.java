@@ -4,13 +4,14 @@
  */
 package controller;
 
-import model.Turma;
-import persistencia.Feedback;
-import persistencia.TurmaTXT;
-import view.panelCadastroTurma;
 import javax.swing.DefaultComboBoxModel;
 import model.Professor;
+import model.Turma;
 import persistencia.DadosDeExemplo;
+import persistencia.Feedback;
+import persistencia.PersistenciaException;
+import persistencia.TurmaCRUD;
+import view.panelCadastroTurma;
 
 /**
  *
@@ -19,40 +20,68 @@ import persistencia.DadosDeExemplo;
 public class CadastroTurmaControle {
 
     private final panelCadastroTurma view;
-    private final TurmaTXT persistencia;
-public CadastroTurmaControle(panelCadastroTurma view, TurmaTXT persistencia) {
+    private final TurmaCRUD persistencia;
+    private Runnable aoSalvarCallback;
+
+    public CadastroTurmaControle(panelCadastroTurma view, TurmaCRUD persistencia) {
         this.view = view;
         this.persistencia = persistencia;
         carregarProfessor();
-        view.getBtnSalvar().addActionListener(e -> salvar());
-        }
-        private void carregarProfessor(){
-        DefaultComboBoxModel<String> modelo=    new DefaultComboBoxModel<>();
+        this.view.getBtnSalvar().addActionListener(e -> salvar());
+    }
+
+    public void setAoSalvarCallback(Runnable aoSalvarCallback) {
+        this.aoSalvarCallback = aoSalvarCallback;
+    }
+
+    private void carregarProfessor() {
+        DefaultComboBoxModel<String> modelo = new DefaultComboBoxModel<>();
         modelo.addElement("Selecione");
         for (Professor p : DadosDeExemplo.professores()) {
-        modelo.addElement(p.getNome());
+            modelo.addElement(p.getNome());
         }
-        view.getCbProfessor().setModel(modelo);                                                                                                                                                                                                                                                                                                                                                 
-        }
-        private void salvar() {
+        view.getCbProfessor().setModel(modelo);
+    }
+
+    private void salvar() {
         String nome = view.getTxtNome().getText().trim();
         String ano = view.getTxtAno().getText().trim();
         String dias = view.getTxtdias().getText().trim();
-        String nivel = ((String) view.getCbNivelEscolar().getSelectedItem()).trim();
-        String professor = ((String) view.getCbProfessor().getSelectedItem()).trim();
+        String nivel = view.getCbNivelEscolar().getSelectedItem().toString().trim();
+        String professor = view.getCbProfessor().getSelectedItem().toString().trim();
 
         if (nome.isBlank() || ano.isBlank() || dias.isBlank()
-        || nivel.equals("Selecione") || professor.equals("Selecione")) {Feedback.aviso(view, "Preencha todos os campos.");
-        return;
+                || "Selecione".equals(nivel) || "Selecione".equals(professor)) {
+            Feedback.aviso(view, "Preencha todos os campos.");
+            return;
         }
-        try {                                                                                                                                                                                                                                                                                                                                                                                                                   
-            int aulas = Integer.parseInt(dias);
-            persistencia.incluir(new Turma(nome, ano, "", nivel, "", professor, aulas));
-            Feedback.sucesso(view, "Turma cadastrada!");
+
+        int aulas;
+        try {
+            aulas = Integer.parseInt(dias);
         } catch (NumberFormatException ex) {
             Feedback.erro(view, "Dias previstos deve ser um número.");
-        } catch (java.io.IOException ex) {
-            Feedback.erro(view, "Erro ao gravar o arquivo: " + ex.getMessage());
+            return;
         }
+
+        try {
+            Turma turma = new Turma(nome, ano, "1º bimestre", nivel, "Manhã", professor, aulas);
+            persistencia.incluir(turma);
+            Feedback.sucesso(view, "Turma cadastrada!");
+            limparCampos();
+            if (aoSalvarCallback != null) {
+                aoSalvarCallback.run();
+            }
+        } catch (PersistenciaException ex) {
+            Feedback.erro(view, ex.getMessage());
+        }
+    }
+
+    private void limparCampos() {
+        view.getTxtNome().setText("");
+        view.getTxtAno().setText("");
+        view.getTxtdias().setText("");
+        view.getCbNivelEscolar().setSelectedIndex(0);
+        view.getCbProfessor().setSelectedIndex(0);
     }
 }

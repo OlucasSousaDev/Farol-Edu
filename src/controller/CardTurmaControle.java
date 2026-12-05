@@ -4,55 +4,78 @@
  */
 package controller;
 
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JPanel;
+import model.Turma;
+import persistencia.Feedback;
+import persistencia.NavegacaoTurmaListener;
+import persistencia.PersistenciaException;
+import persistencia.TurmaCRUD;
+import persistencia.TurmaTXT;
+import view.CardTurma;
+import view.TelaInicio;
+
 /**
  *
  * @author loren
  */
-import java.awt.Dimension;
-import java.util.List;
-import javax.swing.JPanel;
-import model.Turma;
-import persistencia.DadosDeExemplo;
-import view.CardTurma;
-import view.TelaInicio;
-
 public class CardTurmaControle {
 
     private final TelaInicio telaInicio;
+    private final TurmaCRUD persistencia;
+    private NavegacaoTurmaListener listener;
 
     public CardTurmaControle(TelaInicio telaInicio) {
         this.telaInicio = telaInicio;
-    }   
+        this.persistencia = new TurmaTXT();
+    }
+
+    public void setListener(NavegacaoTurmaListener listener) {
+        this.listener = listener;
+    }
 
     public void carregarCards() {
         JPanel painel = telaInicio.getPainelCards();
         painel.removeAll();
 
-        List<Turma> lista = DadosDeExemplo.turmas();
-        for (Turma turma : lista) {
-            painel.add(criarCard(turma));
+        try {
+            for (Turma turma : persistencia.listagem()) {
+                painel.add(criarCard(turma));
+            }
+        } catch (PersistenciaException ex) {
+            Feedback.erro(telaInicio, ex.getMessage());
         }
 
         painel.revalidate();
         painel.repaint();
     }
 
-    private CardTurma criarCard(Turma turma) {
+    private CardTurma criarCard(final Turma turma) {
         CardTurma card = new CardTurma();
         card.setPreferredSize(new Dimension(210, 180));
         card.getLblNomeTurma().setText(turma.getNome());
         card.getLblAno().setText(turma.getAnoLetivo());
 
-        card.getBtnEditar().addActionListener(e -> editarTurma(turma));
-        card.getBtnAnalisar().addActionListener(e -> analisarTurma(turma));
+        card.getBtnEditar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (listener != null) {
+                    listener.aoEditar(turma);
+                }
+            }
+        });
+
+        card.getBtnAnalisar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (listener != null) {
+                    listener.aoAnalisar(turma);
+                }
+            }
+        });
 
         return card;
     }
-
-    private void editarTurma(Turma turma) {
-    }
-
-    private void analisarTurma(Turma turma) {
-    }
 }
-

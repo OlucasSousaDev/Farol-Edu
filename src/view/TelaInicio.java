@@ -4,6 +4,8 @@
  */
 package view;
 
+import controller.CardTurmaControle;
+import persistencia.NavegacaoTurmaListener;
 import persistencia.ScrollModerno;
 
 /**
@@ -12,20 +14,27 @@ import persistencia.ScrollModerno;
  */
 public class TelaInicio extends javax.swing.JPanel {
 
-    /**
-     * Creates new form TelaInicio
-     */
+    private CardTurmaControle controle;
+
     public TelaInicio() {
         initComponents();
-    ScrollModerno.aplicar(jScrollPane1);
-    jpanelCards.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 15));
+        ScrollModerno.aplicar(jScrollPane1);
+        jpanelCards.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 15));
 
-    controller.CardTurmaControle controle = new controller.CardTurmaControle(this);
-    controle.carregarCards();
-}
+        this.controle = new CardTurmaControle(this);
+        this.controle.carregarCards();
+    }
 
-public javax.swing.JPanel getPainelCards() {
-    return jpanelCards;
+    public void setListener(NavegacaoTurmaListener listener) {
+        controle.setListener(listener);
+    }
+
+    public void recarregarCards() {
+        controle.carregarCards();
+    }
+
+    public javax.swing.JPanel getPainelCards() {
+        return jpanelCards;
     }
 
     /**

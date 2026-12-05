@@ -19,31 +19,25 @@ public class panelTurmas extends javax.swing.JPanel {
      */
    
 private TurmasControle controle;
-private NavegacaoTurmaListener listener;
+
 
 
 
 // método para o frame entregar o listener (perto do getTabelaTurmas)
 public void setListener(NavegacaoTurmaListener listener) {
-    this.listener = listener;
+   controle.setListener(listener);
 }
 
 // no actionPerformed do botão Cadastrar aluno
-private void btnCadastrarAlunoActionPerformed(java.awt.event.ActionEvent evt) {
-    Turma turma = controle.getTurmaDaLinha(tabelaTurmas.getSelectedRow());
-    if (turma == null) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Selecione uma turma.");
-        return;
-    }
-    if (listener != null) {
-        listener.aoCadastrarAluno(turma);
-    }
-}
+
 public panelTurmas() {
-    initComponents();
-    controle = new TurmasControle(this, new LeitorTurmaTXT());
-    btnAnalisar1.addActionListener(evt -> btnCadastrarAlunoActionPerformed(evt));
-}
+        initComponents();
+  
+        this.controle = new TurmasControle(this, new persistencia.TurmaTXT());
+    }
+public void recarregarTabela() {
+   controle.carregar();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -60,8 +54,8 @@ public panelTurmas() {
         btnEditar = new javax.swing.JButton();
         btnAnalisar = new javax.swing.JButton();
         labelTitleTurmas = new javax.swing.JLabel();
-        btnAnalisar1 = new javax.swing.JButton();
-        btnAnalisar2 = new javax.swing.JButton();
+        btnCadastrarAluno = new javax.swing.JButton();
+        btnExcluir = new javax.swing.JButton();
 
         jPanel1.setBackground(new java.awt.Color(240, 237, 248));
 
@@ -92,23 +86,27 @@ public panelTurmas() {
         btnEditar.setBackground(new java.awt.Color(46, 35, 70));
         btnEditar.setForeground(new java.awt.Color(255, 255, 255));
         btnEditar.setText("Editar");
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
 
         btnAnalisar.setBackground(new java.awt.Color(46, 35, 70));
         btnAnalisar.setForeground(new java.awt.Color(255, 255, 255));
         btnAnalisar.setText("Analisar");
+        btnAnalisar.addActionListener(this::btnAnalisarActionPerformed);
 
         labelTitleTurmas.setBackground(new java.awt.Color(46, 35, 70));
         labelTitleTurmas.setFont(new java.awt.Font("Montserrat", 1, 24)); // NOI18N
         labelTitleTurmas.setForeground(new java.awt.Color(46, 35, 70));
         labelTitleTurmas.setText("Turmas cadastradas");
 
-        btnAnalisar1.setBackground(new java.awt.Color(46, 35, 70));
-        btnAnalisar1.setForeground(new java.awt.Color(255, 255, 255));
-        btnAnalisar1.setText("Cadastrar aluno");
+        btnCadastrarAluno.setBackground(new java.awt.Color(46, 35, 70));
+        btnCadastrarAluno.setForeground(new java.awt.Color(255, 255, 255));
+        btnCadastrarAluno.setText("Cadastrar aluno");
+        btnCadastrarAluno.addActionListener(this::btnCadastrarAlunoActionPerformed);
 
-        btnAnalisar2.setBackground(new java.awt.Color(46, 35, 70));
-        btnAnalisar2.setForeground(new java.awt.Color(255, 255, 255));
-        btnAnalisar2.setText("Excluir");
+        btnExcluir.setBackground(new java.awt.Color(46, 35, 70));
+        btnExcluir.setForeground(new java.awt.Color(255, 255, 255));
+        btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -124,9 +122,9 @@ public panelTurmas() {
                                 .addGap(31, 31, 31)
                                 .addComponent(btnAnalisar, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnAnalisar2, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnExcluir, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnAnalisar1)
+                                .addComponent(btnCadastrarAluno)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -143,8 +141,8 @@ public panelTurmas() {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAnalisar1)
-                    .addComponent(btnAnalisar2)
+                    .addComponent(btnCadastrarAluno)
+                    .addComponent(btnExcluir)
                     .addComponent(btnAnalisar)
                     .addComponent(btnEditar))
                 .addGap(49, 49, 49))
@@ -168,14 +166,30 @@ public panelTurmas() {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        controle.editarSelecionada();
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnAnalisarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnalisarActionPerformed
+     controle.analisarSelecionada();
+    }//GEN-LAST:event_btnAnalisarActionPerformed
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+       controle.excluirSelecionada();
+    }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnCadastrarAlunoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarAlunoActionPerformed
+       controle.cadastrarAlunoNaSelecionada();
+    }//GEN-LAST:event_btnCadastrarAlunoActionPerformed
+
     public javax.swing.JTable getTabelaTurmas(){
-        return tabelaTurmas;
+       return tabelaTurmas;
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnalisar;
-    private javax.swing.JButton btnAnalisar1;
-    private javax.swing.JButton btnAnalisar2;
+    private javax.swing.JButton btnCadastrarAluno;
     private javax.swing.JButton btnEditar;
+    private javax.swing.JButton btnExcluir;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel labelTitleTurmas;

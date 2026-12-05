@@ -54,9 +54,9 @@
                                   <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                                   <Component id="btnAnalisar" min="-2" pref="113" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="btnAnalisar2" min="-2" pref="113" max="-2" attributes="0"/>
+                                  <Component id="btnExcluir" min="-2" pref="113" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="btnAnalisar1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnCadastrarAluno" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="btnEditar" min="-2" pref="113" max="-2" attributes="0"/>
                               </Group>
@@ -80,8 +80,8 @@
                   <Component id="jScrollPane1" min="-2" pref="304" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="btnAnalisar1" alignment="3" min="-2" max="-2" attributes="0"/>
-                      <Component id="btnAnalisar2" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnCadastrarAluno" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="btnExcluir" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnAnalisar" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnEditar" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -158,6 +158,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Editar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEditarActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnAnalisar">
           <Properties>
@@ -169,6 +172,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Analisar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAnalisarActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="labelTitleTurmas">
           <Properties>
@@ -184,7 +190,7 @@
             <Property name="text" type="java.lang.String" value="Turmas cadastradas"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JButton" name="btnAnalisar1">
+        <Component class="javax.swing.JButton" name="btnCadastrarAluno">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="46" green="23" red="2e" type="rgb"/>
@@ -194,8 +200,11 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Cadastrar aluno"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCadastrarAlunoActionPerformed"/>
+          </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="btnAnalisar2">
+        <Component class="javax.swing.JButton" name="btnExcluir">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="46" green="23" red="2e" type="rgb"/>
@@ -205,6 +214,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Excluir"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnExcluirActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

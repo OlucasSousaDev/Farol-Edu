@@ -173,7 +173,33 @@ public class EditarTurma extends javax.swing.JPanel {
     private void jtfDiasLetivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtfDiasLetivosActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jtfDiasLetivosActionPerformed
+    public javax.swing.JTextField getTxtNome() {
+        return jtfNome;
+    }
 
+    public javax.swing.JTextField getTxtAno() {
+        return jtfAno;
+    }
+
+    public javax.swing.JTextField getTxtdias() {
+        return jtfDiasLetivos;
+    }
+
+    public javax.swing.JComboBox<String> getCbNivelEscolar() {
+        return comboNivelEscolar;
+    }
+
+    public javax.swing.JComboBox<String> getCbProfessor() {
+        return professor;
+    }
+
+    public javax.swing.JButton getBtnSalvar() {
+        return jButton1;
+    }
+
+    public javax.swing.JButton getBtnSair() {
+        return jButton2;
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> comboNivelEscolar;

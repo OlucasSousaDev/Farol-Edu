@@ -14,7 +14,7 @@ public class Aluno {
     private String nivelEscolar;
     private String turno;
     private String nomeResponsavel;
-    private String situacaoEmpregaticia;
+ 
     private int ocorrencias;
     private int frquencia;
     private double mediaBimestral;
@@ -31,7 +31,7 @@ public class Aluno {
         this.nivelEscolar = nivelEscolar;
         this.turno = turno;
         this.nomeResponsavel = nomeResponsavel;
-        this.situacaoEmpregaticia = situacaoEmpregaticia;
+      
         this.ocorrencias = ocorrencias;
         this.frquencia = frquencia;
         this.mediaBimestral=mediaBimestral;
@@ -66,10 +66,7 @@ public class Aluno {
         return nomeResponsavel;
     }
 
-    public String getSituacaoEmpregaticia() {
-        return situacaoEmpregaticia;
-    }
-
+   
     public int getOcorrencias() {
         return ocorrencias;
     }
@@ -109,9 +106,7 @@ public class Aluno {
         this.nomeResponsavel = nomeResponsavel;
     }
 
-    public void setSituacaoEmpregaticia(String situacaoEmpregaticia) {
-        this.situacaoEmpregaticia = situacaoEmpregaticia;
-    }
+
 
     public void setOcorrencias(int ocorrencias) {
         this.ocorrencias = ocorrencias;

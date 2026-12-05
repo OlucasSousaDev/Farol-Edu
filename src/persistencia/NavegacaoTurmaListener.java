@@ -15,4 +15,5 @@ public interface NavegacaoTurmaListener {
     void aoEditar(Turma turma);
     void aoAnalisar(Turma turma);
     void aoVoltarParaTurmas();
+    public void aoExcluir();
 }
