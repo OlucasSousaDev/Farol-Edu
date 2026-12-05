@@ -1,0 +1,128 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package controller;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import model.Aluno;
+import model.Turma;
+import persistencia.Aluno.AlunoCRUD;
+import persistencia.Aluno.AlunoTXT;
+import persistencia.Feedback;
+import persistencia.Listener.NavegacaoAlunoListener;
+import persistencia.PersistenciaException;
+import view.alunosTurma;
+
+/**
+ *
+ * @author Eryck
+ */
+public class AlunosTurmaControle {
+
+    private final alunosTurma view;
+    private final AlunoCRUD persistencia;
+    private Turma turmaAtual;
+    private List<Aluno> alunosCarregados;
+    private NavegacaoAlunoListener listener;
+
+    public AlunosTurmaControle(alunosTurma view) {
+        this.view = view;
+        this.persistencia = new AlunoTXT();
+        this.alunosCarregados = new ArrayList<>();
+        configurarEventos();
+    }
+
+    public void setListener(NavegacaoAlunoListener listener) {
+        this.listener = listener;
+    }
+
+    public void carregarTurma(Turma turma) {
+        this.turmaAtual = turma;
+        view.getTitleNomeTurma().setText(turma.getNome());
+        view.getAnoTurma().setText(turma.getAnoLetivo());
+        recarregarTabela();
+    }
+
+    public void recarregarTabela() {
+        if (turmaAtual == null) {
+            return;
+        }
+
+        DefaultTableModel modelo = (DefaultTableModel) view.getTableAlunos().getModel();
+        modelo.setRowCount(0);
+
+        try {
+            alunosCarregados = persistencia.listagemPorTurma(turmaAtual.getId());
+            for (Aluno a : alunosCarregados) {
+                modelo.addRow(new Object[]{
+                    a.getNomeCompleto(),
+                    a.getMediaBimestral(),
+                    a.getFrquencia() + "%"
+                });
+            }
+        } catch (PersistenciaException ex) {
+            Feedback.erro(view, ex.getMessage());
+        }
+    }
+
+    private void configurarEventos() {
+        view.getBtnEditarAluno().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                editarSelecionado();
+            }
+        });
+
+        view.getBtnExcluir().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                excluirSelecionado();
+            }
+        });
+    }
+
+    private void editarSelecionado() {
+        int linha = view.getTableAlunos().getSelectedRow();
+        if (linha < 0 || linha >= alunosCarregados.size()) {
+            Feedback.erro(view, "Selecione um aluno na tabela para editar.");
+            return;
+        }
+
+        Aluno alunoSelecionado = alunosCarregados.get(linha);
+        if (listener != null) {
+            listener.aoEditarAluno(alunoSelecionado, turmaAtual);
+        }
+    }
+
+    private void excluirSelecionado() {
+        int linha = view.getTableAlunos().getSelectedRow();
+        if (linha < 0 || linha >= alunosCarregados.size()) {
+            Feedback.erro(view, "Selecione um aluno na tabela para excluir.");
+            return;
+        }
+
+        Aluno alunoSelecionado = alunosCarregados.get(linha);
+        int opcao = JOptionPane.showConfirmDialog(
+            view,
+            "Deseja realmente excluir o aluno " + alunoSelecionado.getNomeCompleto() + "?",
+            "Confirmar Exclusão",
+            JOptionPane.YES_NO_OPTION
+        );
+
+        if (opcao == JOptionPane.YES_OPTION) {
+            try {
+                persistencia.excluir(alunoSelecionado.getMatricula());
+                Feedback.sucesso(view, "Aluno excluído com sucesso!");
+                recarregarTabela();
+            } catch (PersistenciaException ex) {
+                Feedback.erro(view, ex.getMessage());
+            }
+        }
+    }
+}

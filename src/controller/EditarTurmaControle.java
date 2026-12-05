@@ -11,9 +11,9 @@ import model.Professor;
 import model.Turma;
 import persistencia.DadosDeExemplo;
 import persistencia.Feedback;
-import persistencia.NavegacaoTurmaListener;
+import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
-import persistencia.TurmaCRUD;
+import persistencia.Turma.TurmaCRUD;
 import view.EditarTurma;
 
 /**

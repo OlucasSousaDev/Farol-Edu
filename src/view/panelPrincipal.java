@@ -4,99 +4,29 @@
  */
 package view;
 
-import persistencia.MenuListener;
+import controller.PrincipalControle;
+import javax.swing.JPanel;
 
 /**
  *
  * @author luc4s
  */
-import controller.EditarTurmaControle;
-import model.Turma;
-import persistencia.NavegacaoTurmaListener;
-import persistencia.TurmaTXT;
-
 public class panelPrincipal extends javax.swing.JPanel {
 
-    private TelaInicio painelInicio;
-    private panelCadastroTurma painelCadastroTurma;
-    private panelTurmas painelTurmas;
-    private EditarTurma painelEditarTurma;
-    private EditarTurmaControle editarTurmaControle;
-public panelPrincipal() {
+    private final PrincipalControle controle;
+
+    public panelPrincipal() {
         initComponents();
-        painelConteudo.setLayout(new java.awt.CardLayout());
-
-        painelInicio = new TelaInicio();
-        painelCadastroTurma = new panelCadastroTurma();
-        painelTurmas = new panelTurmas();
-        painelEditarTurma = new EditarTurma();
-        editarTurmaControle = new EditarTurmaControle(painelEditarTurma, new TurmaTXT());
-
-        NavegacaoTurmaListener navegacaoTurma = new NavegacaoTurmaListener() {
-            @Override
-            public void aoCadastrarAluno(Turma turma) {
-                mostrarTela("cadastrarAluno");
-            }
-
-            @Override
-            public void aoEditar(Turma turma) {
-                editarTurmaControle.carregarTurma(turma);
-                mostrarTela("editarTurma");
-            }
-
-            @Override
-            public void aoAnalisar(Turma turma) {
-                mostrarTela("Analise");
-            }
-
-            @Override
-            public void aoVoltarParaTurmas() {
-                atualizarListagens();
-                mostrarTela("turmas");
-            }
-
-            @Override
-            public void aoExcluir() {
-                atualizarListagens();
-            }
-        };
-
-        painelInicio.setListener(navegacaoTurma);
-        painelTurmas.setListener(navegacaoTurma);
-        editarTurmaControle.setListener(navegacaoTurma);
-
-        painelConteudo.add(painelInicio, "inicio");
-        painelConteudo.add(painelCadastroTurma, "cadastrarTurmas");
-        painelConteudo.add(painelTurmas, "turmas");
-        painelConteudo.add(painelEditarTurma, "editarTurma");
-        painelConteudo.add(new AnaliseTurma(), "Analise");
-        painelConteudo.add(new panelCadastroAluno(), "cadastrarAluno");
-
-        menuLateral1.setMenuListener(new MenuListener() {
-            @Override
-            public void aoNavegar(String tela) {
-                if ("turmas".equals(tela) || "inicio".equals(tela)) {
-                    atualizarListagens();
-                }
-                mostrarTela(tela);
-            }
-        });
+        this.controle = new PrincipalControle(this);
     }
 
-    private void mostrarTela(String nome) {
-        java.awt.CardLayout cl = (java.awt.CardLayout) painelConteudo.getLayout();
-        cl.show(painelConteudo, nome);
+    public JPanel getPainelConteudo() {
+        return painelConteudo;
     }
 
-    private void atualizarListagens() {
-        painelTurmas.recarregarTabela();
-        painelInicio.recarregarCards();
+    public MenuLateral getMenuLateral() {
+        return menuLateral1;
     }
-
-
-
-
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

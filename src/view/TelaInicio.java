@@ -5,8 +5,8 @@
 package view;
 
 import controller.CardTurmaControle;
-import persistencia.NavegacaoTurmaListener;
-import persistencia.ScrollModerno;
+import persistencia.Listener.NavegacaoTurmaListener;
+
 
 /**
  *
@@ -18,7 +18,7 @@ public class TelaInicio extends javax.swing.JPanel {
 
     public TelaInicio() {
         initComponents();
-        ScrollModerno.aplicar(jScrollPane1);
+        
         jpanelCards.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 15));
 
         this.controle = new CardTurmaControle(this);

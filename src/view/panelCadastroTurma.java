@@ -8,7 +8,7 @@ package view;
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
 import controller.CadastroTurmaControle;
-import persistencia.TurmaTXT;
+import persistencia.Turma.TurmaTXT;
 
 /**
  *

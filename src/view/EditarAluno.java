@@ -4,6 +4,9 @@
  */
 package view;
 
+import javax.swing.JButton;
+import javax.swing.JTextField;
+
 /**
  *
  * @author luc4s
@@ -15,6 +18,26 @@ public class EditarAluno extends javax.swing.JPanel {
      */
     public EditarAluno() {
         initComponents();
+    }
+
+    public JButton getBtnSalvar() {
+        return jButton1;
+    }
+
+    public JButton getBtnVoltar() {
+        return jButton2;
+    }
+
+    public JTextField getTfFrequenciaEdit() {
+        return tfFrequenciaEdit;
+    }
+
+    public JTextField getTfMediaEdit() {
+        return tfMediaEdit;
+    }
+
+    public JTextField getTfNomeEdit() {
+        return tfNomeEdit;
     }
 
     /**

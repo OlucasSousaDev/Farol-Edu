@@ -10,8 +10,8 @@ package view;
  */ 
  import controller.TurmasControle;
 import model.Turma;
- import persistencia.LeitorTurmaTXT;
-import persistencia.NavegacaoTurmaListener;
+ import persistencia.Turma.LeitorTurmaTXT;
+import persistencia.Listener.NavegacaoTurmaListener;
 public class panelTurmas extends javax.swing.JPanel {
 
     /**
@@ -33,7 +33,7 @@ public void setListener(NavegacaoTurmaListener listener) {
 public panelTurmas() {
         initComponents();
   
-        this.controle = new TurmasControle(this, new persistencia.TurmaTXT());
+        this.controle = new TurmasControle(this, new persistencia.Turma.TurmaTXT());
     }
 public void recarregarTabela() {
    controle.carregar();

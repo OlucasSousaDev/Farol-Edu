@@ -10,10 +10,10 @@ import java.awt.event.ActionListener;
 import javax.swing.JPanel;
 import model.Turma;
 import persistencia.Feedback;
-import persistencia.NavegacaoTurmaListener;
+import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
-import persistencia.TurmaCRUD;
-import persistencia.TurmaTXT;
+import persistencia.Turma.TurmaCRUD;
+import persistencia.Turma.TurmaTXT;
 import view.CardTurma;
 import view.TelaInicio;
 

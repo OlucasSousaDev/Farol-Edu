@@ -4,6 +4,11 @@
  */
 package view;
 
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JTable;
+
 /**
  *
  * @author luc4s
@@ -15,6 +20,30 @@ public class alunosTurma extends javax.swing.JPanel {
      */
     public alunosTurma() {
         initComponents();
+    }
+
+    public JLabel getAnoTurma() {
+        return anoTurma;
+    }
+
+    public JComboBox<String> getBimestreCombobox() {
+        return bimestreCombobox;
+    }
+
+    public JButton getBtnEditarAluno() {
+        return btnEditarAluno;
+    }
+
+    public JButton getBtnExcluir() {
+        return btnExcluir;
+    }
+
+    public JTable getTableAlunos() {
+        return tableAlunos;
+    }
+
+    public JLabel getTitleNomeTurma() {
+        return titleNomeTurma;
     }
 
     /**
