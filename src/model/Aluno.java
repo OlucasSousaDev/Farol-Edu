@@ -14,37 +14,48 @@ public class Aluno {
     private String nivelEscolar;
     private String turno;
     private String nomeResponsavel;
- 
+
     private int ocorrencias;
     private int frquencia;
     private double mediaBimestral;
     private String telefone;
     private int idTurma;
+    private String bimestre;
 
-    public Aluno( String matricula, String nomeCompleto,
+    public Aluno(String matricula, String nomeCompleto,
             String nivelEscolar, String turno, String nomeResponsavel,
             String situacaoEmpregaticia, int ocorrencias, int frquencia,
-            double mediaBimestral,String telefone, int idTurma) {
-    
+            double mediaBimestral, String telefone, int idTurma) {
+        this(matricula, nomeCompleto, nivelEscolar, turno, nomeResponsavel,
+             situacaoEmpregaticia, ocorrencias, frquencia, mediaBimestral,
+             telefone, idTurma, "1º bimestre");
+    }
+
+    public Aluno(String matricula, String nomeCompleto,
+            String nivelEscolar, String turno, String nomeResponsavel,
+            String situacaoEmpregaticia, int ocorrencias, int frquencia,
+            double mediaBimestral, String telefone, int idTurma, String bimestre) {
+
         this.matricula = matricula;
         this.nomeCompleto = nomeCompleto;
         this.nivelEscolar = nivelEscolar;
         this.turno = turno;
         this.nomeResponsavel = nomeResponsavel;
-      
+
         this.ocorrencias = ocorrencias;
         this.frquencia = frquencia;
-        this.mediaBimestral=mediaBimestral;
-        this.telefone=telefone;
-        this.idTurma=idTurma;
+        this.mediaBimestral = mediaBimestral;
+        this.telefone = telefone;
+        this.idTurma = idTurma;
+        this.bimestre = (bimestre != null && !bimestre.isEmpty()) ? bimestre : "1º bimestre";
     }
+
     public Aluno(String matricula, String nomeCompleto, String nivelEscolar, String turno,
              String nomeResponsavel, String situacaoEmpregaticia, int ocorrencias,
              int frquencia, double mediaBimestral) {
-    this(matricula, nomeCompleto, nivelEscolar, turno, nomeResponsavel,
-         situacaoEmpregaticia, ocorrencias, frquencia, mediaBimestral, "", 0);
-}
-    
+        this(matricula, nomeCompleto, nivelEscolar, turno, nomeResponsavel,
+             situacaoEmpregaticia, ocorrencias, frquencia, mediaBimestral, "", 0, "1º bimestre");
+    }
 
     public String getMatricula() {
         return matricula;
@@ -66,7 +77,6 @@ public class Aluno {
         return nomeResponsavel;
     }
 
-   
     public int getOcorrencias() {
         return ocorrencias;
     }
@@ -74,17 +84,22 @@ public class Aluno {
     public int getFrquencia() {
         return frquencia;
     }
-    public double getMediaBimestral(){
+
+    public double getMediaBimestral() {
         return mediaBimestral;
     }
-    public String getTelefone(){
+
+    public String getTelefone() {
         return telefone;
     }
-    public int getIdTurma(){
+
+    public int getIdTurma() {
         return idTurma;
     }
-    
-    
+
+    public String getBimestre() {
+        return bimestre;
+    }
 
     public void setMatricula(String matricula) {
         this.matricula = matricula;
@@ -106,8 +121,6 @@ public class Aluno {
         this.nomeResponsavel = nomeResponsavel;
     }
 
-
-
     public void setOcorrencias(int ocorrencias) {
         this.ocorrencias = ocorrencias;
     }
@@ -115,16 +128,20 @@ public class Aluno {
     public void setFrquencia(int frquencia) {
         this.frquencia = frquencia;
     }
-    public void setMediaBimestral(double mediaBimestral){
-        this.mediaBimestral=mediaBimestral;
+
+    public void setMediaBimestral(double mediaBimestral) {
+        this.mediaBimestral = mediaBimestral;
     }
-    public void setTelefone(String telefone){
-        this.telefone=telefone;
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
     }
-    public void setIdTurma(int idTurma){
-        this.idTurma=idTurma;
+
+    public void setIdTurma(int idTurma) {
+        this.idTurma = idTurma;
     }
-    
-    
-    
+
+    public void setBimestre(String bimestre) {
+        this.bimestre = bimestre;
+    }
 }

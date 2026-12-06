@@ -13,10 +13,11 @@ import javax.swing.JPanel;
 import model.Aluno;
 import persistencia.SessaoUsuario;
 import model.Turma;
+import persistencia.DAO.TurmaDAO;
 import persistencia.Listener.MenuListener;
 import persistencia.Listener.NavegacaoAlunoListener;
 import persistencia.Listener.NavegacaoTurmaListener;
-import persistencia.Turma.TurmaTXT;
+
 import view.Turma.AnaliseTurma;
 import view.Aluno.EditarAluno;
 import view.Turma.EditarTurma;
@@ -71,7 +72,7 @@ public class PrincipalControle {
         recriarTela("turmas");
 
         painelEditarTurma = new EditarTurma();
-        editarTurmaControle = new EditarTurmaControle(painelEditarTurma, new TurmaTXT());
+        editarTurmaControle = new EditarTurmaControle(painelEditarTurma, new TurmaDAO());
         editarTurmaControle.setListener(navegacaoTurma);
         painelConteudo.add(painelEditarTurma, "editarTurma");
 

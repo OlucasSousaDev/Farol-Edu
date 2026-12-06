@@ -10,7 +10,8 @@ import model.Aluno;
 import persistencia.SessaoUsuario;
 import model.Turma;
 import persistencia.Aluno.AlunoCRUD;
-import persistencia.Aluno.AlunoTXT;
+
+import persistencia.DAO.AlunoDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoAlunoListener;
 import persistencia.PersistenciaException;
@@ -26,7 +27,7 @@ public class EditarAlunoControle {
 
     public EditarAlunoControle(EditarAluno view) {
         this.view = view;
-        this.persistencia = new AlunoTXT();
+        this.persistencia = new AlunoDAO();
         configurarEventos();
     }
 

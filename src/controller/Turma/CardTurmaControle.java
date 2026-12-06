@@ -13,7 +13,7 @@ import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
 import persistencia.Turma.TurmaCRUD;
-import persistencia.Turma.TurmaTXT;
+import persistencia.DAO.TurmaDAO;
 import view.Turma.CardTurma;
 import view.Principal.TelaInicio;
 
@@ -29,7 +29,7 @@ public class CardTurmaControle {
 
     public CardTurmaControle(TelaInicio telaInicio) {
         this.telaInicio = telaInicio;
-        this.persistencia = new TurmaTXT();
+        this.persistencia = new TurmaDAO();
     }
 
     public void setListener(NavegacaoTurmaListener listener) {

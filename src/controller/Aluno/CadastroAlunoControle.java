@@ -9,7 +9,8 @@ import java.awt.event.ActionListener;
 import model.Aluno;
 import model.Turma;
 import persistencia.Aluno.AlunoCRUD;
-import persistencia.Aluno.AlunoTXT;
+
+import persistencia.DAO.AlunoDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
@@ -28,7 +29,7 @@ public class CadastroAlunoControle {
 
     public CadastroAlunoControle(panelCadastroAluno view) {
         this.view = view;
-        this.persistencia = new AlunoTXT();
+        this.persistencia = new AlunoDAO();
         configurarEventos();
     }
 

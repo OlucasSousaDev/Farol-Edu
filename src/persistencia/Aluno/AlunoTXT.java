@@ -20,7 +20,7 @@ import persistencia.PersistenciaException;
  */
 public class AlunoTXT implements AlunoCRUD {
 
-    private static final String ARQUIVO = "AlunoTXT.txt";
+    private static final String ARQUIVO = "AlunoDAO.txt";
 
     @Override
     public void incluir(Aluno aluno) throws PersistenciaException {

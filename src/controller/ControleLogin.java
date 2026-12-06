@@ -4,15 +4,16 @@
  */
 package controller;
 
-import java.util.List;
 import model.Professor;
 import model.Secretaria;
+import model.Usuario;
 import persistencia.SessaoUsuario;
-import persistencia.DadosDeExemplo;
+import persistencia.DAO.UsuarioDAO;
 import view.Principal.Login;
 
 public class ControleLogin {
     private Login login;
+    private final UsuarioDAO usuarioDAO;
 
     public static class LoginInvalidoException extends Exception {
         public LoginInvalidoException(String mensagem) {
@@ -22,6 +23,7 @@ public class ControleLogin {
 
     public ControleLogin(Login login) {
         this.login = login;
+        this.usuarioDAO = new UsuarioDAO();
     }
 
     private LoginInvalidoException erro(String mensagem) {
@@ -36,24 +38,29 @@ public class ControleLogin {
             throw erro("Selecione o perfil.");
         }
 
-        if (perfil.equals("Professor")) {
-            List<Professor> professores = DadosDeExemplo.professores();
-            for (Professor p : professores) {
-                if (p.getUser().equals(user) && p.getPassword().equals(senha)) {
-                    SessaoUsuario.setPerfilLogado("Professor");
-                    return true;
-                }
-            }
-        } else if (perfil.equals("Secretaria")) {
-            List<Secretaria> secretarias = DadosDeExemplo.secretarias();
-            for (Secretaria s : secretarias) {
-                if (s.getUser().equals(user) && s.getPassword().equals(senha)) {
-                    SessaoUsuario.setPerfilLogado("Secretaria");
-                    return true;
-                }
-            }
-        }
+        try {
+            Usuario autenticado = usuarioDAO.autenticar(user, senha);
 
-        throw erro("Usuário ou senha inválidos.");
+            if (autenticado == null) {
+                throw erro("Usuário ou senha inválidos.");
+            }
+
+            if (perfil.equals("Professor") && autenticado instanceof Professor) {
+                SessaoUsuario.setPerfilLogado("Professor");
+                return true;
+            }
+
+            if (perfil.equals("Secretaria") && autenticado instanceof Secretaria) {
+                SessaoUsuario.setPerfilLogado("Secretaria");
+                return true;
+            }
+
+            throw erro("Perfil selecionado não corresponde ao usuário.");
+
+        } catch (LoginInvalidoException e) {
+            throw e;
+        } catch (Exception e) {
+            throw erro("Erro ao conectar com o banco de dados: " + e.getMessage());
+        }
     }
 }

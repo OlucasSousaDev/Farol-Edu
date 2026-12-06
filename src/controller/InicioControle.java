@@ -7,9 +7,9 @@ package controller;
 import java.util.List;
 import model.Aluno;
 import model.Turma;
-import persistencia.Aluno.AlunoTXT;
+import persistencia.DAO.AlunoDAO;
 import persistencia.PersistenciaException;
-import persistencia.Turma.TurmaTXT;
+import persistencia.DAO.TurmaDAO;
 import view.Principal.TelaInicio;
 
 /**
@@ -19,13 +19,13 @@ import view.Principal.TelaInicio;
 public class InicioControle {
 
     private final TelaInicio view;
-    private final TurmaTXT turmaTXT;
-    private final AlunoTXT alunoTXT;
+    private final TurmaDAO turmaDAO;
+    private final AlunoDAO alunoDAO;
 
     public InicioControle(TelaInicio view) {
         this.view = view;
-        this.turmaTXT = new TurmaTXT();
-        this.alunoTXT = new AlunoTXT();
+        this.turmaDAO = new TurmaDAO();
+        this.alunoDAO = new AlunoDAO();
     }
 
     public void carregarDashboard() {
@@ -34,8 +34,8 @@ public class InicioControle {
         double somaNotas = 0.0;
 
         try {
-            List<Turma> turmas = turmaTXT.listagem();
-            List<Aluno> alunos = alunoTXT.lista();
+            List<Turma> turmas = turmaDAO.listagem();
+            List<Aluno> alunos = alunoDAO.lista();
 
             totalTurmas = turmas.size();
             totalAlunos = alunos.size();

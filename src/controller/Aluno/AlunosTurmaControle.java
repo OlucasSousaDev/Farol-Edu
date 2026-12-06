@@ -11,27 +11,30 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.Aluno;
-import persistencia.SessaoUsuario;
 import model.Turma;
-import persistencia.Aluno.AlunoCRUD;
-import persistencia.Aluno.AlunoTXT;
+import persistencia.DAO.AlunoDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoAlunoListener;
 import persistencia.PersistenciaException;
+import persistencia.SessaoUsuario;
 import service.ClassificacaoService;
 import view.Turma.alunosTurma;
 
+/**
+ *
+ * @author luc4s
+ */
 public class AlunosTurmaControle {
 
     private final alunosTurma view;
-    private final AlunoCRUD persistencia;
+    private final AlunoDAO persistencia;
     private Turma turmaAtual;
     private List<Aluno> alunosCarregados;
     private NavegacaoAlunoListener listener;
 
     public AlunosTurmaControle(alunosTurma view) {
         this.view = view;
-        this.persistencia = new AlunoTXT();
+        this.persistencia = new AlunoDAO();
         this.alunosCarregados = new ArrayList<>();
         configurarEventos();
     }
@@ -55,8 +58,10 @@ public class AlunosTurmaControle {
         DefaultTableModel modelo = (DefaultTableModel) view.getTableAlunos().getModel();
         modelo.setRowCount(0);
 
+        String bimestreSelecionado = view.getBimestreCombobox().getSelectedItem().toString();
+
         try {
-            alunosCarregados = persistencia.listagemPorTurma(turmaAtual.getId());
+            alunosCarregados = persistencia.listagemPorTurmaEBimestre(turmaAtual.getId(), bimestreSelecionado);
             for (Aluno a : alunosCarregados) {
                 ClassificacaoService service = new ClassificacaoService(a, turmaAtual);
                 String statusFarol = service.classificacao();
@@ -87,6 +92,13 @@ public class AlunosTurmaControle {
             @Override
             public void actionPerformed(ActionEvent e) {
                 excluirSelecionado();
+            }
+        });
+
+        view.getBimestreCombobox().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                recarregarTabela();
             }
         });
     }
