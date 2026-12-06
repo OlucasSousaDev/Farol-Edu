@@ -18,6 +18,8 @@ public class EditarAluno extends javax.swing.JPanel {
      */
     public EditarAluno() {
         initComponents();
+        tfNomeEdit.setEditable(false);
+        tfTelefoneEdit.setEditable(false);
     }
 
     public JButton getBtnSalvar() {
