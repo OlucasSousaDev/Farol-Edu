@@ -17,7 +17,7 @@ public class ConexaoBD {
     private static final String DRIVER  = "org.postgresql.Driver";
     private static final String URL     = "jdbc:postgresql://localhost:5432/FarolEDU";
     private static final String USUARIO = "postgres";
-    private static final String SENHA = "1234";
+    private static final String SENHA   = "1234";
 
     private static Connection conexao = null;
 
@@ -26,20 +26,19 @@ public class ConexaoBD {
 
     /**
      * @return conexão ativa com o PostgreSQL
-     * @throws Exception caso falhe o driver ou os dados de acesso
+     * @throws PersistenciaException caso falhe o driver ou os dados de acesso
      */
-    public static Connection getConexao() throws Exception {
+    public static Connection getConexao() throws PersistenciaException {
         try {
-            if (conexao == null || conexao.isClosed()) {
+            if (conexao == null || conexao.isClosed() || !conexao.isValid(2)) {
                 Class.forName(DRIVER);
                 conexao = DriverManager.getConnection(URL, USUARIO, SENHA);
             }
         } catch (ClassNotFoundException erro) {
-            throw new Exception("Erro no Driver do Banco: " + erro.getMessage());
+            throw new PersistenciaException("Driver do PostgreSQL não encontrado: " + erro.getMessage());
         } catch (SQLException erro) {
-            throw new Exception("Erro de Dados do Banco: " + erro.getMessage());
+            throw new PersistenciaException("Falha ao conectar ao banco de dados: " + erro.getMessage());
         }
         return conexao;
     }
-    
 }

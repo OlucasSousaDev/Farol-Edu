@@ -4,28 +4,28 @@
  */
 package controller;
 
-import controller.Turma.EditarTurmaControle;
-import controller.Aluno.EditarAlunoControle;
-import controller.Aluno.CadastroAlunoControle;
 import controller.Aluno.AlunosTurmaControle;
+import controller.Aluno.CadastroAlunoControle;
+import controller.Aluno.EditarAlunoControle;
+import controller.Turma.CadastroTurmaControle;
+import controller.Turma.EditarTurmaControle;
 import java.awt.CardLayout;
 import javax.swing.JPanel;
 import model.Aluno;
-import persistencia.SessaoUsuario;
 import model.Turma;
 import persistencia.DAO.TurmaDAO;
 import persistencia.Listener.MenuListener;
 import persistencia.Listener.NavegacaoAlunoListener;
 import persistencia.Listener.NavegacaoTurmaListener;
-
-import view.Turma.AnaliseTurma;
+import persistencia.SessaoUsuario;
 import view.Aluno.EditarAluno;
-import view.Turma.EditarTurma;
-import view.Principal.TelaInicio;
-import view.Turma.alunosTurma;
 import view.Aluno.panelCadastroAluno;
-import view.Turma.panelCadastroTurma;
+import view.Principal.TelaInicio;
 import view.Principal.panelPrincipal;
+import view.Turma.AnaliseTurma;
+import view.Turma.EditarTurma;
+import view.Turma.alunosTurma;
+import view.Turma.panelCadastroTurma;
 import view.Turma.panelTurmas;
 
 /**
@@ -39,6 +39,7 @@ public class PrincipalControle {
 
     private TelaInicio painelInicio;
     private panelCadastroTurma painelCadastroTurma;
+    private CadastroTurmaControle cadastroTurmaControle;
     private panelTurmas painelTurmas;
 
     private EditarTurma painelEditarTurma;
@@ -190,6 +191,12 @@ public class PrincipalControle {
                 painelConteudo.remove(painelCadastroTurma);
             }
             painelCadastroTurma = new panelCadastroTurma();
+            cadastroTurmaControle = new CadastroTurmaControle(painelCadastroTurma, new TurmaDAO());
+            cadastroTurmaControle.setAoSalvarCallback(() -> {
+                recriarTela("turmas");
+                recriarTela("inicio");
+                mostrarTela("turmas");
+            });
             painelConteudo.add(painelCadastroTurma, "cadastrarTurmas");
         }
     }

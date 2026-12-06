@@ -7,11 +7,16 @@ package controller;
 import model.Professor;
 import model.Secretaria;
 import model.Usuario;
-import persistencia.SessaoUsuario;
 import persistencia.DAO.UsuarioDAO;
+import persistencia.SessaoUsuario;
 import view.Principal.Login;
 
+/**
+ *
+ * @author Eryck
+ */
 public class ControleLogin {
+
     private Login login;
     private final UsuarioDAO usuarioDAO;
 
@@ -45,13 +50,13 @@ public class ControleLogin {
                 throw erro("Usuário ou senha inválidos.");
             }
 
-            if (perfil.equals("Professor") && autenticado instanceof Professor) {
-                SessaoUsuario.setPerfilLogado("Professor");
+            if (perfil.equalsIgnoreCase("Professor") && autenticado instanceof Professor) {
+                SessaoUsuario.iniciarSessao(autenticado, "Professor");
                 return true;
             }
 
-            if (perfil.equals("Secretaria") && autenticado instanceof Secretaria) {
-                SessaoUsuario.setPerfilLogado("Secretaria");
+            if (perfil.equalsIgnoreCase("Secretaria") && autenticado instanceof Secretaria) {
+                SessaoUsuario.iniciarSessao(autenticado, "Secretaria");
                 return true;
             }
 

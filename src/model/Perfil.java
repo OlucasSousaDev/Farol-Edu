@@ -9,16 +9,16 @@ package model;
  * @author luc4s
  */
 public enum Perfil {
-    SECRETARIA("SECRETÁRIA"),
-    PROFESSOR("PROFESSORª");
-    
-    private String perfil;
+    SECRETARIA("Secretaria"),
+    PROFESSOR("Professor");
+
+    private final String perfil;
 
     private Perfil(String perfil) {
         this.perfil = perfil;
     }
-    
-    public String getPerfil(){
+
+    public String getPerfil() {
         return perfil;
     }
 }

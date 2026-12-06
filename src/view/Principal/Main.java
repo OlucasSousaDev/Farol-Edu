@@ -8,7 +8,7 @@ import view.Principal.Login;
 
 /**
  *
- * @author luc4s
+ * @author luc4s    
  */
 public class Main {
 

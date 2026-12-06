@@ -7,11 +7,12 @@ package controller.Turma;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
-import persistencia.SessaoUsuario;
 import model.Turma;
+import persistencia.DAO.TurmaDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
+import persistencia.SessaoUsuario;
 import persistencia.Turma.TurmaCRUD;
 import view.Turma.panelTurmas;
 
@@ -42,7 +43,14 @@ public class TurmasControle {
         turmas.clear();
 
         try {
-            for (Turma t : persistencia.listagem()) {
+            List<Turma> resultado;
+            if (SessaoUsuario.isProfessor() && persistencia instanceof TurmaDAO dao) {
+                resultado = dao.listagemPorProfessor(SessaoUsuario.getIdUsuarioLogado());
+            } else {
+                resultado = persistencia.listagem();
+            }
+
+            for (Turma t : resultado) {
                 modelo.addRow(new Object[]{
                     t.getNome(),
                     t.getAnoLetivo(),

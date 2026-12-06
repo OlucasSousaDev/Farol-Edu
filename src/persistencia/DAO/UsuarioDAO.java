@@ -13,6 +13,8 @@ import model.Professor;
 import model.Secretaria;
 import model.Usuario;
 import persistencia.ConexaoBD;
+import persistencia.PersistenciaException;
+import persistencia.SenhaUtil;
 
 /**
  *
@@ -20,57 +22,74 @@ import persistencia.ConexaoBD;
  */
 public class UsuarioDAO {
 
-    /**
-     * Valida login e senha no banco e já retorna a instância específica
-     * (Professor ou Secretaria) para a SessaoUsuario.
-     */
-    public Usuario autenticar(String login, String senha) throws Exception {
+    public Usuario autenticar(String login, String senha) throws PersistenciaException {
         String sql = "SELECT u.idUsuario, u.nomeUsuario, u.loginInstitucional, u.senhaHash, "
                    + "p.nomeProfessor, s.idSecretaria "
                    + "FROM usuario u "
                    + "LEFT JOIN professor p ON p.idUsuario = u.idUsuario "
                    + "LEFT JOIN secretaria s ON s.idUsuario = u.idUsuario "
-                   + "WHERE u.loginInstitucional = ? AND u.senhaHash = ?";
+                   + "WHERE u.loginInstitucional = ?";
 
-        Connection conn = ConexaoBD.getConexao();
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, login.trim());
-            stmt.setString(2, senha);
+        try {
+            Connection conn = ConexaoBD.getConexao();
+            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+                stmt.setString(1, login.trim());
 
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    String user = rs.getString("loginInstitucional");
-                    String pass = rs.getString("senhaHash");
-                    String nomeProf = rs.getString("nomeProfessor");
+                try (ResultSet rs = stmt.executeQuery()) {
+                    if (rs.next()) {
+                        String hashSalvo = rs.getString("senhaHash");
+                        if (!SenhaUtil.verificarSenha(senha, hashSalvo)) {
+                            return null;
+                        }
 
-                    if (nomeProf != null) {
-                        return new Professor(user, pass, nomeProf);
+                        int idUsuario = rs.getInt("idUsuario");
+                        String user = rs.getString("loginInstitucional");
+                        String nomeProf = rs.getString("nomeProfessor");
+
+                        if (nomeProf != null) {
+                            Professor prof = new Professor(user, hashSalvo, nomeProf);
+                            prof.setId(idUsuario);
+                            return prof;
+                        }
+                        if (rs.getObject("idSecretaria") != null) {
+                            Secretaria sec = new Secretaria(user, hashSalvo);
+                            sec.setId(idUsuario);
+                            return sec;
+                        }
+                        return new Usuario(idUsuario, user, hashSalvo);
                     }
-                    if (rs.getObject("idSecretaria") != null) {
-                        return new Secretaria(user, pass);
-                    }
-                    return new Usuario(user, pass);
                 }
             }
+            return null;
+        } catch (PersistenciaException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new PersistenciaException("Erro ao autenticar usuário: " + e.getMessage());
         }
-        return null;
     }
 
-    public List<Usuario> listar() throws Exception {
+    public List<Usuario> listar() throws PersistenciaException {
         List<Usuario> lista = new ArrayList<>();
-        String sql = "SELECT loginInstitucional, senhaHash FROM usuario ORDER BY loginInstitucional";
+        String sql = "SELECT idUsuario, loginInstitucional, senhaHash FROM usuario ORDER BY loginInstitucional";
 
-        Connection conn = ConexaoBD.getConexao();
-        try (PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
+        try {
+            Connection conn = ConexaoBD.getConexao();
+            try (PreparedStatement stmt = conn.prepareStatement(sql);
+                 ResultSet rs = stmt.executeQuery()) {
 
-            while (rs.next()) {
-                lista.add(new Usuario(
-                    rs.getString("loginInstitucional"),
-                    rs.getString("senhaHash")
-                ));
+                while (rs.next()) {
+                    lista.add(new Usuario(
+                        rs.getInt("idUsuario"),
+                        rs.getString("loginInstitucional"),
+                        rs.getString("senhaHash")
+                    ));
+                }
             }
+            return lista;
+        } catch (PersistenciaException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new PersistenciaException("Erro ao listar usuários: " + e.getMessage());
         }
-        return lista;
     }
 }

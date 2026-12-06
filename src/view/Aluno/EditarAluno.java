@@ -39,8 +39,13 @@ public class EditarAluno extends javax.swing.JPanel {
     public JTextField getTfNomeEdit() {
         return tfNomeEdit;
     }
+
     public JTextField getTfOcorrenciaEdit1() {
-        return tfOcorrenciaEdit1;
+        return tfOcorrenciaEdit2;
+    }
+
+    public JTextField getTfTelefoneEdit() {
+        return tfTelefoneEdit;
     }
 
     /**
@@ -63,7 +68,9 @@ public class EditarAluno extends javax.swing.JPanel {
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jlbFrequencia1 = new javax.swing.JLabel();
-        tfOcorrenciaEdit1 = new javax.swing.JTextField();
+        tfTelefoneEdit = new javax.swing.JTextField();
+        jlbFrequencia2 = new javax.swing.JLabel();
+        tfOcorrenciaEdit2 = new javax.swing.JTextField();
 
         jPanel1.setBackground(new java.awt.Color(240, 237, 248));
 
@@ -92,21 +99,35 @@ public class EditarAluno extends javax.swing.JPanel {
         jlbFrequencia.setBackground(new java.awt.Color(91, 63, 140));
         jlbFrequencia.setFont(new java.awt.Font("Montserrat", 0, 14)); // NOI18N
         jlbFrequencia.setForeground(new java.awt.Color(91, 63, 140));
+        jlbFrequencia.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jlbFrequencia.setText("Frequência:");
 
         jButton1.setBackground(new java.awt.Color(91, 63, 140));
         jButton1.setText("Salvar");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         jButton2.setBackground(new java.awt.Color(91, 82, 139));
         jButton2.setText("voltar");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jlbFrequencia1.setBackground(new java.awt.Color(91, 63, 140));
         jlbFrequencia1.setFont(new java.awt.Font("Montserrat", 0, 14)); // NOI18N
         jlbFrequencia1.setForeground(new java.awt.Color(91, 63, 140));
-        jlbFrequencia1.setText("Ocorrências");
+        jlbFrequencia1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jlbFrequencia1.setText("Ocorrências:");
 
-        tfOcorrenciaEdit1.setBackground(new java.awt.Color(240, 237, 248));
-        tfOcorrenciaEdit1.addActionListener(this::tfOcorrenciaEdit1ActionPerformed);
+        tfTelefoneEdit.setBackground(new java.awt.Color(240, 237, 248));
+        tfTelefoneEdit.addActionListener(this::tfTelefoneEditActionPerformed);
+
+        jlbFrequencia2.setBackground(new java.awt.Color(91, 63, 140));
+        jlbFrequencia2.setFont(new java.awt.Font("Montserrat", 0, 14)); // NOI18N
+        jlbFrequencia2.setForeground(new java.awt.Color(91, 63, 140));
+        jlbFrequencia2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jlbFrequencia2.setText("Telefone:");
+        jlbFrequencia2.setPreferredSize(new java.awt.Dimension(76, 19));
+
+        tfOcorrenciaEdit2.setBackground(new java.awt.Color(240, 237, 248));
+        tfOcorrenciaEdit2.addActionListener(this::tfOcorrenciaEdit2ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -119,21 +140,28 @@ public class EditarAluno extends javax.swing.JPanel {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(163, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jlbFrequencia1)
-                    .addComponent(jlbFrequencia)
-                    .addComponent(jlbNome)
-                    .addComponent(tfNomeEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 278, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(tfFrequenciaEdit, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(tfMediaEdit, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jlbMedia, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(tfOcorrenciaEdit1))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jlbNome)
+                            .addComponent(tfNomeEdit, javax.swing.GroupLayout.PREFERRED_SIZE, 278, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(tfMediaEdit, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jlbMedia, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jlbFrequencia1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(tfOcorrenciaEdit2, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(18, 18, Short.MAX_VALUE)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jlbFrequencia2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(tfFrequenciaEdit, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jlbFrequencia, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(tfTelefoneEdit, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jButton2, javax.swing.GroupLayout.Alignment.LEADING))))
+                        .addGap(154, 154, 154))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(jButton1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton2)))
-                .addGap(151, 151, 151))
+                        .addGap(327, 327, 327))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -145,21 +173,26 @@ public class EditarAluno extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(tfNomeEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jlbMedia)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jlbMedia)
+                    .addComponent(jlbFrequencia))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(tfMediaEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tfMediaEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfFrequenciaEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jlbFrequencia)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jlbFrequencia1)
+                    .addComponent(jlbFrequencia2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(tfFrequenciaEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jlbFrequencia1)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tfTelefoneEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfOcorrenciaEdit2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tfOcorrenciaEdit1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton1)
                     .addComponent(jButton2))
-                .addContainerGap(132, Short.MAX_VALUE))
+                .addContainerGap(157, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -184,9 +217,21 @@ public class EditarAluno extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_tfMediaEditActionPerformed
 
-    private void tfOcorrenciaEdit1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfOcorrenciaEdit1ActionPerformed
+    private void tfTelefoneEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfTelefoneEditActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfOcorrenciaEdit1ActionPerformed
+    }//GEN-LAST:event_tfTelefoneEditActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void tfOcorrenciaEdit2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfOcorrenciaEdit2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tfOcorrenciaEdit2ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -195,12 +240,14 @@ public class EditarAluno extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel jlbFrequencia;
     private javax.swing.JLabel jlbFrequencia1;
+    private javax.swing.JLabel jlbFrequencia2;
     private javax.swing.JLabel jlbMedia;
     private javax.swing.JLabel jlbNome;
     private javax.swing.JTextField tfFrequenciaEdit;
     private javax.swing.JTextField tfMediaEdit;
     private javax.swing.JTextField tfNomeEdit;
-    private javax.swing.JTextField tfOcorrenciaEdit1;
+    private javax.swing.JTextField tfOcorrenciaEdit2;
+    private javax.swing.JTextField tfTelefoneEdit;
     private javax.swing.JLabel title;
     // End of variables declaration//GEN-END:variables
 }

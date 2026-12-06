@@ -9,17 +9,22 @@ package model;
  * @author luc4s
  */
 public enum Classificacao {
-    BOM("BOM"),
-    ATENCAO("ATENÇÃO"),
-    CRITICO("CRÍTICO");
-    
-    private String Classificacao;
+    NORMAL("Normal"),
+    ALERTA("Alerta"),
+    CRITICO("Crítico");
 
-    private Classificacao(String Classificacao) {
-        this.Classificacao = Classificacao;
+    private final String descricao;
+
+    private Classificacao(String descricao) {
+        this.descricao = descricao;
     }
-    
-   public String getClassificacao(){
-       return Classificacao;
-   }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    @Override
+    public String toString() {
+        return descricao;
+    }
 }

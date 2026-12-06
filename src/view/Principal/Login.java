@@ -22,6 +22,7 @@ public class Login extends javax.swing.JFrame {
     
     public Login() {
         initComponents();
+        jSenhaUsuario.setText("");
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/view/midia/icon.barra.png")).getImage());
         javax.swing.ImageIcon logoOriginal = new javax.swing.ImageIcon(
         getClass().getResource("/view/midia/farol_edu_sem_fundo1.png")
@@ -50,12 +51,12 @@ jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jUsuario = new javax.swing.JTextField();
-        jSenhaUsuario = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jPerfilUsuario = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
         BentrarLogin = new javax.swing.JButton();
+        jSenhaUsuario = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -96,10 +97,6 @@ jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
         jUsuario.setForeground(new java.awt.Color(0, 0, 0));
         jUsuario.addActionListener(this::jUsuarioActionPerformed);
 
-        jSenhaUsuario.setBackground(new java.awt.Color(240, 237, 248));
-        jSenhaUsuario.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jSenhaUsuario.setForeground(new java.awt.Color(0, 0, 0));
-
         jLabel3.setFont(new java.awt.Font("Montserrat", 0, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(46, 35, 70));
         jLabel3.setText("Login no sistema");
@@ -120,6 +117,10 @@ jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
         BentrarLogin.setText("Entrar");
         BentrarLogin.addActionListener(this::BentrarLoginActionPerformed);
 
+        jSenhaUsuario.setBackground(new java.awt.Color(240, 237, 248));
+        jSenhaUsuario.setText("jPasswordField1");
+        jSenhaUsuario.addActionListener(this::jSenhaUsuarioActionPerformed);
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -136,12 +137,11 @@ jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
                             .addComponent(jLabel2)
                             .addComponent(jUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel5)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addComponent(jPerfilUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(BentrarLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jSenhaUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(jPerfilUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(38, 38, 38)
+                                .addComponent(BentrarLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jSenhaUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGap(95, 95, 95)
                         .addComponent(jLabel3)))
@@ -214,7 +214,7 @@ jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
 
     private void BentrarLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BentrarLoginActionPerformed
         String usuario = jUsuario.getText();
-    String senha = jSenhaUsuario.getText();
+    String senha = new String(jSenhaUsuario.getPassword());
     String perfil = (String) jPerfilUsuario.getSelectedItem();
 
     try {
@@ -239,6 +239,10 @@ jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
         
         
     }//GEN-LAST:event_jUsuarioActionPerformed
+
+    private void jSenhaUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSenhaUsuarioActionPerformed
+       
+    }//GEN-LAST:event_jSenhaUsuarioActionPerformed
 
     /**
      * @param args the command line arguments
@@ -276,7 +280,7 @@ jLabel1.setIcon(new javax.swing.ImageIcon(imgRedimensionada));
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JComboBox<String> jPerfilUsuario;
-    private javax.swing.JTextField jSenhaUsuario;
+    private javax.swing.JPasswordField jSenhaUsuario;
     private javax.swing.JTextField jUsuario;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,12 +4,9 @@
  */
 package controller.Turma;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import javax.swing.DefaultComboBoxModel;
-import model.Professor;
 import model.Turma;
-import persistencia.DadosDeExemplo;
+import persistencia.DAO.TurmaDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
@@ -32,19 +29,10 @@ public class EditarTurmaControle {
         this.persistencia = persistencia;
         carregarCombos();
 
-        this.view.getBtnSalvar().addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                salvar();
-            }
-        });
-
-        this.view.getBtnSair().addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (listener != null) {
-                    listener.aoVoltarParaTurmas();
-                }
+        this.view.getBtnSalvar().addActionListener(e -> salvar());
+        this.view.getBtnSair().addActionListener(e -> {
+            if (listener != null) {
+                listener.aoVoltarParaTurmas();
             }
         });
     }
@@ -64,8 +52,14 @@ public class EditarTurmaControle {
 
         DefaultComboBoxModel<String> modeloProf = new DefaultComboBoxModel<>();
         modeloProf.addElement("Selecione");
-        for (Professor p : DadosDeExemplo.professores()) {
-            modeloProf.addElement(p.getNome());
+        try {
+            if (persistencia instanceof TurmaDAO dao) {
+                for (String nomeProf : dao.listarNomesProfessores()) {
+                    modeloProf.addElement(nomeProf);
+                }
+            }
+        } catch (PersistenciaException ex) {
+            Feedback.erro(view, "Não foi possível carregar os professores do banco: " + ex.getMessage());
         }
         view.getCbProfessor().setModel(modeloProf);
     }
@@ -75,11 +69,18 @@ public class EditarTurmaControle {
         if (turma == null) {
             return;
         }
+        carregarCombos();
         view.getTxtNome().setText(turma.getNome());
         view.getTxtAno().setText(turma.getAnoLetivo());
         view.getTxtdias().setText(String.valueOf(turma.getQuantidadesAulasBimestral()));
         view.getCbNivelEscolar().setSelectedItem(turma.getNivelEscolar());
-        view.getCbProfessor().setSelectedItem(turma.getProfesorResponsavel());
+
+        String prof = turma.getProfesorResponsavel();
+        if (prof != null && !prof.isBlank()) {
+            view.getCbProfessor().setSelectedItem(prof);
+        } else {
+            view.getCbProfessor().setSelectedIndex(0);
+        }
     }
 
     private void salvar() {
@@ -91,22 +92,33 @@ public class EditarTurmaControle {
         String nome = view.getTxtNome().getText().trim();
         String ano = view.getTxtAno().getText().trim();
         String dias = view.getTxtdias().getText().trim();
-        String nivel = view.getCbNivelEscolar().getSelectedItem().toString().trim();
-        String professor = view.getCbProfessor().getSelectedItem().toString().trim();
+        int idxNivel = view.getCbNivelEscolar().getSelectedIndex();
+        int idxProf = view.getCbProfessor().getSelectedIndex();
 
-        if (nome.isBlank() || ano.isBlank() || dias.isBlank()
-                || "Selecione".equals(nivel) || "Selecione".equals(professor)) {
-            Feedback.aviso(view, "Preencha todos os campos.");
+        if (nome.isBlank() || ano.isBlank() || dias.isBlank() || idxNivel <= 0 || idxProf <= 0) {
+            Feedback.aviso(view, "Preencha todos os campos e selecione o nível escolar e o professor.");
+            return;
+        }
+
+        if (!ano.matches("\\d{4}")) {
+            Feedback.erro(view, "Informe um ano letivo válido com 4 dígitos (ex: 2026).");
             return;
         }
 
         int aulas;
         try {
             aulas = Integer.parseInt(dias);
+            if (aulas <= 0) {
+                Feedback.erro(view, "A quantidade de aulas previstas deve ser maior que zero.");
+                return;
+            }
         } catch (NumberFormatException ex) {
-            Feedback.erro(view, "Dias previstos deve ser um número.");
+            Feedback.erro(view, "Dias/aulas previstos deve ser um número inteiro.");
             return;
         }
+
+        String nivel = view.getCbNivelEscolar().getSelectedItem().toString().trim();
+        String professor = view.getCbProfessor().getSelectedItem().toString().trim();
 
         try {
             turmaAtual.setNome(nome);
@@ -116,11 +128,11 @@ public class EditarTurmaControle {
             turmaAtual.setQuantidadesAulasBimestral(aulas);
 
             persistencia.alterar(turmaAtual);
-            Feedback.sucesso(view, "Turma atualizada!");
+            Feedback.sucesso(view, "Turma atualizada com sucesso!");
             if (listener != null) {
                 listener.aoVoltarParaTurmas();
             }
-        } catch (PersistenciaException ex) {
+        } catch (Exception ex) {
             Feedback.erro(view, ex.getMessage());
         }
     }

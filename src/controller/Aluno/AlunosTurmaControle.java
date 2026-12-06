@@ -4,13 +4,23 @@
  */
 package controller.Aluno;
 
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import model.Aluno;
+import model.Classificacao;
 import model.Turma;
 import persistencia.DAO.AlunoDAO;
 import persistencia.Feedback;
@@ -26,6 +36,8 @@ import view.Turma.alunosTurma;
  */
 public class AlunosTurmaControle {
 
+    private static final Locale LOCALE_BR = Locale.forLanguageTag("pt-BR");
+
     private final alunosTurma view;
     private final AlunoDAO persistencia;
     private Turma turmaAtual;
@@ -36,6 +48,7 @@ public class AlunosTurmaControle {
         this.view = view;
         this.persistencia = new AlunoDAO();
         this.alunosCarregados = new ArrayList<>();
+        configurarRendererFarol();
         configurarEventos();
     }
 
@@ -50,6 +63,35 @@ public class AlunosTurmaControle {
         recarregarTabela();
     }
 
+    private void configurarRendererFarol() {
+        JTable tabela = view.getTableAlunos();
+        if (tabela.getColumnModel().getColumnCount() > 4) {
+            tabela.getColumnModel().getColumn(4).setCellRenderer(new DefaultTableCellRenderer() {
+                @Override
+                public Component getTableCellRendererComponent(JTable table, Object value,
+                        boolean isSelected, boolean hasFocus, int row, int column) {
+                    JLabel cell = (JLabel) super.getTableCellRendererComponent(
+                            table, value, isSelected, hasFocus, row, column);
+                    cell.setFont(cell.getFont().deriveFont(Font.BOLD));
+
+                    if (!isSelected && value != null) {
+                        String texto = value.toString();
+                        if (Classificacao.NORMAL.getDescricao().equalsIgnoreCase(texto)) {
+                            cell.setForeground(new Color(0, 128, 0));
+                        } else if (Classificacao.ALERTA.getDescricao().equalsIgnoreCase(texto)) {
+                            cell.setForeground(new Color(204, 153, 0));
+                        } else if (Classificacao.CRITICO.getDescricao().equalsIgnoreCase(texto)) {
+                            cell.setForeground(new Color(200, 0, 0));
+                        } else {
+                            cell.setForeground(table.getForeground());
+                        }
+                    }
+                    return cell;
+                }
+            });
+        }
+    }
+
     public void recarregarTabela() {
         if (turmaAtual == null) {
             return;
@@ -58,26 +100,49 @@ public class AlunosTurmaControle {
         DefaultTableModel modelo = (DefaultTableModel) view.getTableAlunos().getModel();
         modelo.setRowCount(0);
 
-        String bimestreSelecionado = view.getBimestreCombobox().getSelectedItem().toString();
+        Object selecionado = view.getBimestreCombobox().getSelectedItem();
+        String bimestreSelecionado = (selecionado != null) ? selecionado.toString() : "1º bimestre";
+        String bimestreAnterior = obterBimestreAnterior(bimestreSelecionado);
 
         try {
             alunosCarregados = persistencia.listagemPorTurmaEBimestre(turmaAtual.getId(), bimestreSelecionado);
+
+            Map<String, Double> mediasAnteriores = new HashMap<>();
+            if (bimestreAnterior != null) {
+                for (Aluno ant : persistencia.listagemPorTurmaEBimestre(turmaAtual.getId(), bimestreAnterior)) {
+                    mediasAnteriores.put(ant.getMatricula(), ant.getMediaBimestral());
+                }
+            }
+
             for (Aluno a : alunosCarregados) {
-                ClassificacaoService service = new ClassificacaoService(a, turmaAtual);
-                String statusFarol = service.classificacao();
+                Double mediaAnterior = mediasAnteriores.get(a.getMatricula());
+                ClassificacaoService service = new ClassificacaoService(a, turmaAtual, mediaAnterior);
+                Classificacao statusFarol = service.classificar();
                 double freqPercentual = service.calcularPercentualFrequencia();
 
                 modelo.addRow(new Object[]{
                     a.getNomeCompleto(),
-                    String.format("%.1f", a.getMediaBimestral()),
-                    String.format("%.0f%%", freqPercentual),
+                    String.format(LOCALE_BR, "%.1f", a.getMediaBimestral()),
+                    String.format(LOCALE_BR, "%.0f%%", freqPercentual),
                     a.getOcorrencias(),
-                    statusFarol
+                    statusFarol.getDescricao()
                 });
             }
         } catch (PersistenciaException ex) {
             Feedback.erro(view, ex.getMessage());
         }
+    }
+
+    private String obterBimestreAnterior(String bimestreAtual) {
+        String digitos = bimestreAtual.replaceAll("\\D+", "");
+        if (digitos.isEmpty()) {
+            return null;
+        }
+        int num = Integer.parseInt(digitos);
+        if (num <= 1 || num > 4) {
+            return null;
+        }
+        return (num - 1) + "º bimestre";
     }
 
     private void configurarEventos() {

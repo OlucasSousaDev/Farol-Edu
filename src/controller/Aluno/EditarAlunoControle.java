@@ -7,16 +7,19 @@ package controller.Aluno;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import model.Aluno;
-import persistencia.SessaoUsuario;
 import model.Turma;
 import persistencia.Aluno.AlunoCRUD;
-
 import persistencia.DAO.AlunoDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoAlunoListener;
 import persistencia.PersistenciaException;
+import persistencia.SessaoUsuario;
 import view.Aluno.EditarAluno;
 
+/**
+ *
+ * @author Eryck
+ */
 public class EditarAlunoControle {
 
     private final EditarAluno view;
@@ -39,7 +42,11 @@ public class EditarAlunoControle {
         this.alunoAtual = aluno;
         this.turmaAtual = turma;
 
+        boolean isProf = SessaoUsuario.isProfessor();
         view.getTfNomeEdit().setText(aluno.getNomeCompleto());
+        view.getTfNomeEdit().setEditable(!isProf);
+        view.getTfTelefoneEdit().setText(aluno.getTelefone() != null ? aluno.getTelefone() : "");
+        view.getTfTelefoneEdit().setEditable(!isProf);
         view.getTfMediaEdit().setText(String.valueOf(aluno.getMediaBimestral()).replace(".", ","));
         view.getTfFrequenciaEdit().setText(String.valueOf(aluno.getFrquencia()));
         view.getTfOcorrenciaEdit1().setText(String.valueOf(aluno.getOcorrencias()));
@@ -70,6 +77,8 @@ public class EditarAlunoControle {
 
         try {
             String nome = view.getTfNomeEdit().getText().trim();
+            String telefone = view.getTfTelefoneEdit().getText().trim();
+
             if (nome.isEmpty()) {
                 Feedback.erro(view, "O nome do aluno não pode ficar vazio.");
                 return;
@@ -93,12 +102,20 @@ public class EditarAlunoControle {
                 Feedback.erro(view, "A frequência não pode ser negativa.");
                 return;
             }
+            if (turmaAtual != null) {
+                int totalAulas = turmaAtual.getQuantidadesAulasBimestral();
+                if (totalAulas > 0 && frequencia > totalAulas) {
+                    Feedback.erro(view, "A frequência não pode ultrapassar o total de aulas da turma (" + totalAulas + ").");
+                    return;
+                }
+            }
             if (ocorrencias < 0) {
                 Feedback.erro(view, "O número de ocorrências não pode ser negativo.");
                 return;
             }
 
             alunoAtual.setNomeCompleto(nome);
+            alunoAtual.setTelefone(telefone);
             alunoAtual.setMediaBimestral(media);
             alunoAtual.setFrquencia(frequencia);
             alunoAtual.setOcorrencias(ocorrencias);

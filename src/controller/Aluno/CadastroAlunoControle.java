@@ -9,11 +9,11 @@ import java.awt.event.ActionListener;
 import model.Aluno;
 import model.Turma;
 import persistencia.Aluno.AlunoCRUD;
-
 import persistencia.DAO.AlunoDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
+import persistencia.SessaoUsuario;
 import view.Aluno.panelCadastroAluno;
 
 /**
@@ -61,6 +61,10 @@ public class CadastroAlunoControle {
     }
 
     private void salvar() {
+        if (SessaoUsuario.bloquearSeProfessor(view, "cadastrar alunos")) {
+            return;
+        }
+
         if (turmaAtual == null) {
             Feedback.erro(view, "Nenhuma turma selecionada para cadastrar o aluno.");
             return;
@@ -68,17 +72,23 @@ public class CadastroAlunoControle {
 
         String nome = view.getjNome().getText().trim();
         String matricula = view.getjMatricula().getText().trim();
+        String telefone = view.getjTelefone().getText().trim();
         String mediaStr = view.getjMediaBimestral().getText().trim().replace(",", ".");
         String freqStr = view.getjFrequencia().getText().trim();
 
-        if (nome.isEmpty() || matricula.isEmpty() || mediaStr.isEmpty() || freqStr.isEmpty()) {
-            Feedback.erro(view, "Preencha todos os campos do aluno.");
+        if (nome.isEmpty() || matricula.isEmpty() || telefone.isEmpty()) {
+            Feedback.erro(view, "Preencha nome, matrícula e telefone do aluno.");
+            return;
+        }
+
+        if (!matricula.matches("[A-Za-z0-9]{1,15}")) {
+            Feedback.erro(view, "A matrícula deve ser alfanumérica (letras e/ou números) com até 15 caracteres.");
             return;
         }
 
         try {
-            double media = Double.parseDouble(mediaStr);
-            int frequencia = Integer.parseInt(freqStr);
+            double media = mediaStr.isEmpty() ? 0.0 : Double.parseDouble(mediaStr);
+            int frequencia = freqStr.isEmpty() ? 0 : Integer.parseInt(freqStr);
 
             if (media < 0 || media > 10) {
                 Feedback.erro(view, "A média deve estar entre 0 e 10.");
@@ -86,6 +96,11 @@ public class CadastroAlunoControle {
             }
             if (frequencia < 0) {
                 Feedback.erro(view, "A frequência não pode ser negativa.");
+                return;
+            }
+            int totalAulas = turmaAtual.getQuantidadesAulasBimestral();
+            if (totalAulas > 0 && frequencia > totalAulas) {
+                Feedback.erro(view, "A frequência não pode ultrapassar o total de aulas da turma (" + totalAulas + ").");
                 return;
             }
 
@@ -99,7 +114,7 @@ public class CadastroAlunoControle {
                 0,
                 frequencia,
                 media,
-                "",
+                telefone,
                 turmaAtual.getId()
             );
 
@@ -117,6 +132,7 @@ public class CadastroAlunoControle {
     private void limparCampos() {
         view.getjNome().setText("");
         view.getjMatricula().setText("");
+        view.getjTelefone().setText("");
         view.getjMediaBimestral().setText("");
         view.getjFrequencia().setText("");
     }

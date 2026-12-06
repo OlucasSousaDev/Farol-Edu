@@ -4,39 +4,29 @@
  */
 package view.Turma;
 
+import controller.Turma.TurmasControle;
+import persistencia.DAO.TurmaDAO;
+import persistencia.Listener.NavegacaoTurmaListener;
+
 /**
  *
  * @author luc4s
- */ 
- import controller.Turma.TurmasControle;
-import model.Turma;
-import persistencia.DAO.TurmaDAO;
-import persistencia.Listener.NavegacaoTurmaListener;
+ */
 public class panelTurmas extends javax.swing.JPanel {
 
-    /**
-     * Creates new form panelTurmas
-     */
-   
-private TurmasControle controle;
+    private TurmasControle controle;
 
+    public void setListener(NavegacaoTurmaListener listener) {
+        controle.setListener(listener);
+    }
 
-
-
-// método para o frame entregar o listener (perto do getTabelaTurmas)
-public void setListener(NavegacaoTurmaListener listener) {
-   controle.setListener(listener);
-}
-
-// no actionPerformed do botão Cadastrar aluno
-
-public panelTurmas() {
+    public panelTurmas() {
         initComponents();
-  
         this.controle = new TurmasControle(this, new TurmaDAO());
     }
-public void recarregarTabela() {
-   controle.carregar();
+
+    public void recarregarTabela() {
+        controle.carregar();
     }
 
     /**

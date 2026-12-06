@@ -4,12 +4,6 @@
  */
 package view.Turma;
 
-
-import javax.swing.JComboBox;
-import javax.swing.JTextField;
-import controller.Turma.CadastroTurmaControle;
-import persistencia.DAO.TurmaDAO;
-
 /**
  *
  * @author Aluno
@@ -20,25 +14,29 @@ public class panelCadastroTurma extends javax.swing.JPanel {
      * Creates new form panelCadastroTurma
      */
     public panelCadastroTurma() {
-    initComponents();
-    new CadastroTurmaControle(this, new TurmaDAO());
+        initComponents();
+    }
 
-}
-    public javax.swing.JTextField getTxtNome(){
+    public javax.swing.JTextField getTxtNome() {
         return jnomeTurma;
     }
-    public javax.swing.JTextField getTxtAno(){
+
+    public javax.swing.JTextField getTxtAno() {
         return janoTurma;
     }
-    public javax.swing.JTextField getTxtdias(){
+
+    public javax.swing.JTextField getTxtdias() {
         return jdiasPrevistosTurma;
     }
+
     public javax.swing.JComboBox<String> getCbNivelEscolar() {
         return jnivelEscolar;
     }
+
     public javax.swing.JComboBox<String> getCbProfessor() {
         return jprofessorTurma;
     }
+
     public javax.swing.JButton getBtnSalvar() {
         return bSalvar;
     }
