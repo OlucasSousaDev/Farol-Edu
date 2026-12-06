@@ -9,13 +9,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JPanel;
 import model.Turma;
+import persistencia.DAO.TurmaDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
 import persistencia.Turma.TurmaCRUD;
-import persistencia.DAO.TurmaDAO;
 import view.Turma.CardTurma;
-import view.Principal.TelaInicio;
 
 /**
  *
@@ -23,12 +22,12 @@ import view.Principal.TelaInicio;
  */
 public class CardTurmaControle {
 
-    private final TelaInicio telaInicio;
+    private final JPanel painelDestino;
     private final TurmaCRUD persistencia;
     private NavegacaoTurmaListener listener;
 
-    public CardTurmaControle(TelaInicio telaInicio) {
-        this.telaInicio = telaInicio;
+    public CardTurmaControle(JPanel painelDestino) {
+        this.painelDestino = painelDestino;
         this.persistencia = new TurmaDAO();
     }
 
@@ -37,19 +36,18 @@ public class CardTurmaControle {
     }
 
     public void carregarCards() {
-        JPanel painel = telaInicio.getPainelCards();
-        painel.removeAll();
+        painelDestino.removeAll();
 
         try {
             for (Turma turma : persistencia.listagem()) {
-                painel.add(criarCard(turma));
+                painelDestino.add(criarCard(turma));
             }
         } catch (PersistenciaException ex) {
-            Feedback.erro(telaInicio, ex.getMessage());
+            Feedback.erro(painelDestino, ex.getMessage());
         }
 
-        painel.revalidate();
-        painel.repaint();
+        painelDestino.revalidate();
+        painelDestino.repaint();
     }
 
     private CardTurma criarCard(final Turma turma) {

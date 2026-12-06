@@ -20,39 +20,31 @@ import persistencia.PersistenciaException;
  */
 public class AlunoDAO implements AlunoCRUD {
 
-    private static final String[] BIMESTRES = {
-        "1º bimestre", "2º bimestre", "3º bimestre", "4º bimestre"
-    };
-
     @Override
     public void incluir(Aluno aluno) throws PersistenciaException {
-        String sql = "INSERT INTO aluno (matricula, nome, escolaridade, turno, nomeResponsavel, "
-                   + "ocorrencia, frequencia, mediaBimestral, telefone, idTurma, bimestre) "
-                   + "VALUES (?, ?, ?::nivelEnum, ?::turnoEnum, ?, ?, ?, ?, ?, ?, ?::bimestreEnum)";
+        String sqlAluno = "INSERT INTO aluno (matricula, nome, escolaridade, turno, nomeResponsavel, telefone, idTurma) "
+                        + "VALUES (?, ?, ?::nivelEnum, ?::turnoEnum, ?, ?, ?)";
 
         try {
             Connection conn = ConexaoBD.getConexao();
-            try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-                int mat = Integer.parseInt(aluno.getMatricula().trim());
-                String nivel = aluno.getNivelEscolar().toUpperCase();
-                String turno = aluno.getTurno().toUpperCase();
+            String mat = aluno.getMatricula().trim();
+            String nivel = aluno.getNivelEscolar().toUpperCase();
+            String turno = aluno.getTurno().toUpperCase();
 
-                for (int i = 0; i < BIMESTRES.length; i++) {
-                    boolean isPrimeiro = (i == 0);
-                    stmt.setInt(1, mat);
-                    stmt.setString(2, aluno.getNomeCompleto());
-                    stmt.setString(3, nivel);
-                    stmt.setString(4, turno);
-                    stmt.setString(5, aluno.getNomeResponsavel());
-                    stmt.setString(6, isPrimeiro ? String.valueOf(aluno.getOcorrencias()) : "0");
-                    stmt.setInt(7, isPrimeiro ? aluno.getFrquencia() : 0);
-                    stmt.setDouble(8, isPrimeiro ? aluno.getMediaBimestral() : 0.0);
-                    stmt.setString(9, aluno.getTelefone());
-                    stmt.setInt(10, aluno.getIdTurma());
-                    stmt.setString(11, BIMESTRES[i]);
-                    stmt.executeUpdate();
-                }
+            try (PreparedStatement stmt = conn.prepareStatement(sqlAluno)) {
+                stmt.setString(1, mat);
+                stmt.setString(2, aluno.getNomeCompleto());
+                stmt.setString(3, nivel);
+                stmt.setString(4, turno);
+                stmt.setString(5, aluno.getNomeResponsavel());
+                stmt.setString(6, aluno.getTelefone());
+                stmt.setInt(7, aluno.getIdTurma());
+                stmt.executeUpdate();
             }
+
+            int bimestreNum = extrairNumeroBimestre(aluno.getBimestre());
+            salvarMediaBimestral(conn, mat, bimestreNum, aluno.getMediaBimestral());
+            salvarFrequenciaEOcorrencias(conn, mat, bimestreNum, aluno.getFrquencia(), aluno.getOcorrencias());
         } catch (Exception e) {
             throw new PersistenciaException("Erro ao incluir aluno no banco: " + e.getMessage());
         }
@@ -60,17 +52,16 @@ public class AlunoDAO implements AlunoCRUD {
 
     @Override
     public Aluno consultar(String matricula) throws PersistenciaException {
-        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, "
-                   + "ocorrencia, frequencia, mediaBimestral, telefone, idTurma, bimestre "
-                   + "FROM aluno WHERE matricula = ? ORDER BY bimestre LIMIT 1";
+        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, telefone, idTurma "
+                   + "FROM aluno WHERE matricula = ?";
 
         try {
             Connection conn = ConexaoBD.getConexao();
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-                stmt.setInt(1, Integer.parseInt(matricula.trim()));
+                stmt.setString(1, matricula.trim());
                 try (ResultSet rs = stmt.executeQuery()) {
                     if (rs.next()) {
-                        return montarAluno(rs);
+                        return montarAluno(conn, rs, 1, "1º bimestre");
                     }
                 }
             }
@@ -82,36 +73,29 @@ public class AlunoDAO implements AlunoCRUD {
 
     @Override
     public void alterar(Aluno aluno) throws PersistenciaException {
-        String sqlBimestre = "UPDATE aluno SET escolaridade = ?::nivelEnum, turno = ?::turnoEnum, "
-                           + "nomeResponsavel = ?, ocorrencia = ?, frequencia = ?, mediaBimestral = ?, "
-                           + "telefone = ?, idTurma = ? "
-                           + "WHERE matricula = ? AND bimestre = ?::bimestreEnum";
-
-        String sqlNomeGeral = "UPDATE aluno SET nome = ? WHERE matricula = ?";
+        String sqlAluno = "UPDATE aluno SET nome = ?, escolaridade = ?::nivelEnum, turno = ?::turnoEnum, "
+                        + "nomeResponsavel = ?, telefone = ?, idTurma = ? WHERE matricula = ?";
 
         try {
             Connection conn = ConexaoBD.getConexao();
-            int mat = Integer.parseInt(aluno.getMatricula().trim());
+            String mat = aluno.getMatricula().trim();
+            String nivel = aluno.getNivelEscolar().toUpperCase();
+            String turno = aluno.getTurno().toUpperCase();
 
-            try (PreparedStatement stmt = conn.prepareStatement(sqlBimestre)) {
-                stmt.setString(1, aluno.getNivelEscolar().toUpperCase());
-                stmt.setString(2, aluno.getTurno().toUpperCase());
-                stmt.setString(3, aluno.getNomeResponsavel());
-                stmt.setString(4, String.valueOf(aluno.getOcorrencias()));
-                stmt.setInt(5, aluno.getFrquencia());
-                stmt.setDouble(6, aluno.getMediaBimestral());
-                stmt.setString(7, aluno.getTelefone());
-                stmt.setInt(8, aluno.getIdTurma());
-                stmt.setInt(9, mat);
-                stmt.setString(10, aluno.getBimestre());
+            try (PreparedStatement stmt = conn.prepareStatement(sqlAluno)) {
+                stmt.setString(1, aluno.getNomeCompleto());
+                stmt.setString(2, nivel);
+                stmt.setString(3, turno);
+                stmt.setString(4, aluno.getNomeResponsavel());
+                stmt.setString(5, aluno.getTelefone());
+                stmt.setInt(6, aluno.getIdTurma());
+                stmt.setString(7, mat);
                 stmt.executeUpdate();
             }
 
-            try (PreparedStatement stmtNome = conn.prepareStatement(sqlNomeGeral)) {
-                stmtNome.setString(1, aluno.getNomeCompleto());
-                stmtNome.setInt(2, mat);
-                stmtNome.executeUpdate();
-            }
+            int bimestreNum = extrairNumeroBimestre(aluno.getBimestre());
+            salvarMediaBimestral(conn, mat, bimestreNum, aluno.getMediaBimestral());
+            salvarFrequenciaEOcorrencias(conn, mat, bimestreNum, aluno.getFrquencia(), aluno.getOcorrencias());
         } catch (Exception e) {
             throw new PersistenciaException("Erro ao alterar aluno no banco: " + e.getMessage());
         }
@@ -124,7 +108,7 @@ public class AlunoDAO implements AlunoCRUD {
         try {
             Connection conn = ConexaoBD.getConexao();
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-                stmt.setInt(1, Integer.parseInt(matricula.trim()));
+                stmt.setString(1, matricula.trim());
                 stmt.executeUpdate();
             }
         } catch (Exception e) {
@@ -135,16 +119,15 @@ public class AlunoDAO implements AlunoCRUD {
     @Override
     public List<Aluno> lista() throws PersistenciaException {
         List<Aluno> lista = new ArrayList<>();
-        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, "
-                   + "ocorrencia, frequencia, mediaBimestral, telefone, idTurma, bimestre "
-                   + "FROM aluno ORDER BY nome, bimestre";
+        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, telefone, idTurma "
+                   + "FROM aluno ORDER BY nome";
 
         try {
             Connection conn = ConexaoBD.getConexao();
             try (PreparedStatement stmt = conn.prepareStatement(sql);
                  ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    lista.add(montarAluno(rs));
+                    lista.add(montarAluno(conn, rs, 1, "1º bimestre"));
                 }
             }
             return lista;
@@ -156,8 +139,7 @@ public class AlunoDAO implements AlunoCRUD {
     @Override
     public List<Aluno> listagemPorTurma(int idTurma) throws PersistenciaException {
         List<Aluno> lista = new ArrayList<>();
-        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, "
-                   + "ocorrencia, frequencia, mediaBimestral, telefone, idTurma, bimestre "
+        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, telefone, idTurma "
                    + "FROM aluno WHERE idTurma = ? ORDER BY nome";
 
         try {
@@ -166,7 +148,7 @@ public class AlunoDAO implements AlunoCRUD {
                 stmt.setInt(1, idTurma);
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {
-                        lista.add(montarAluno(rs));
+                        lista.add(montarAluno(conn, rs, 1, "1º bimestre"));
                     }
                 }
             }
@@ -178,18 +160,17 @@ public class AlunoDAO implements AlunoCRUD {
 
     public List<Aluno> listagemPorTurmaEBimestre(int idTurma, String bimestre) throws PersistenciaException {
         List<Aluno> lista = new ArrayList<>();
-        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, "
-                   + "ocorrencia, frequencia, mediaBimestral, telefone, idTurma, bimestre "
-                   + "FROM aluno WHERE idTurma = ? AND bimestre = ?::bimestreEnum ORDER BY nome";
+        String sql = "SELECT matricula, nome, escolaridade, turno, nomeResponsavel, telefone, idTurma "
+                   + "FROM aluno WHERE idTurma = ? ORDER BY nome";
+        int bimestreNum = extrairNumeroBimestre(bimestre);
 
         try {
             Connection conn = ConexaoBD.getConexao();
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                 stmt.setInt(1, idTurma);
-                stmt.setString(2, bimestre);
                 try (ResultSet rs = stmt.executeQuery()) {
                     while (rs.next()) {
-                        lista.add(montarAluno(rs));
+                        lista.add(montarAluno(conn, rs, bimestreNum, bimestre));
                     }
                 }
             }
@@ -199,28 +180,138 @@ public class AlunoDAO implements AlunoCRUD {
         }
     }
 
-    private Aluno montarAluno(ResultSet rs) throws Exception {
-        int qtdOcorrencias = 0;
-        try {
-            String oc = rs.getString("ocorrencia");
-            if (oc != null) qtdOcorrencias = Integer.parseInt(oc.trim());
-        } catch (NumberFormatException ignored) {
-            qtdOcorrencias = 0;
-        }
+    private Aluno montarAluno(Connection conn, ResultSet rs, int bimestreNum, String bimestreLabel) throws Exception {
+        String mat = rs.getString("matricula");
+        int frequencia = buscarFrequencia(conn, mat, bimestreNum);
+        int ocorrencias = buscarQtdOcorrencias(conn, mat, bimestreNum);
+        double media = buscarMediaBimestral(conn, mat, bimestreNum);
 
         return new Aluno(
-            String.valueOf(rs.getInt("matricula")),
+            mat,
             rs.getString("nome"),
             rs.getString("escolaridade"),
             rs.getString("turno"),
             rs.getString("nomeResponsavel"),
             "",
-            qtdOcorrencias,
-            rs.getInt("frequencia"),
-            rs.getDouble("mediaBimestral"),
+            ocorrencias,
+            frequencia,
+            media,
             rs.getString("telefone"),
             rs.getInt("idTurma"),
-            rs.getString("bimestre")
+            bimestreLabel
         );
+    }
+
+    private double buscarMediaBimestral(Connection conn, String matricula, int bimestre) throws Exception {
+        String sql = "SELECT valorMedia FROM media_bimestral WHERE matricula = ? AND bimestre = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, matricula);
+            stmt.setInt(2, bimestre);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getDouble("valorMedia");
+                }
+            }
+        }
+        return 0.0;
+    }
+
+    private void salvarMediaBimestral(Connection conn, String matricula, int bimestre, double media) throws Exception {
+        String sql = "INSERT INTO media_bimestral (matricula, bimestre, valorMedia) VALUES (?, ?, ?) "
+                   + "ON CONFLICT (matricula, bimestre) DO UPDATE SET valorMedia = EXCLUDED.valorMedia";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, matricula);
+            stmt.setInt(2, bimestre);
+            stmt.setDouble(3, media);
+            stmt.executeUpdate();
+        }
+    }
+
+    private int buscarFrequencia(Connection conn, String matricula, int bimestre) throws Exception {
+        String sql = "SELECT statusPresenca FROM frequencia WHERE matricula = ? AND bimestre = ? ORDER BY idFrequencia DESC LIMIT 1";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, matricula);
+            stmt.setInt(2, bimestre);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    try {
+                        return Integer.parseInt(rs.getString("statusPresenca").trim());
+                    } catch (NumberFormatException ignored) {
+                        return 0;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    private int buscarQtdOcorrencias(Connection conn, String matricula, int bimestre) throws Exception {
+        String sql = "SELECT COUNT(*) FROM ocorrencia WHERE matricula = ? AND bimestre = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, matricula);
+            stmt.setInt(2, bimestre);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        }
+        return 0;
+    }
+
+    private void salvarFrequenciaEOcorrencias(Connection conn, String matricula, int bimestre, int frequencia, int ocorrencias) throws Exception {
+        String deleteFreq = "DELETE FROM frequencia WHERE matricula = ? AND bimestre = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(deleteFreq)) {
+            stmt.setString(1, matricula);
+            stmt.setInt(2, bimestre);
+            stmt.executeUpdate();
+        }
+
+        String insertFreq = "INSERT INTO frequencia (matricula, statusPresenca, bimestre) VALUES (?, ?, ?)";
+        try (PreparedStatement stmt = conn.prepareStatement(insertFreq)) {
+            stmt.setString(1, matricula);
+            stmt.setString(2, String.valueOf(frequencia));
+            stmt.setInt(3, bimestre);
+            stmt.executeUpdate();
+        }
+
+        int atual = buscarQtdOcorrencias(conn, matricula, bimestre);
+        if (ocorrencias < atual) {
+            String deleteOcor = "DELETE FROM ocorrencia WHERE matricula = ? AND bimestre = ?";
+            try (PreparedStatement stmt = conn.prepareStatement(deleteOcor)) {
+                stmt.setString(1, matricula);
+                stmt.setInt(2, bimestre);
+                stmt.executeUpdate();
+            }
+            atual = 0;
+        }
+
+        if (ocorrencias > atual) {
+            String insertOcor = "INSERT INTO ocorrencia (matricula, bimestre, descricao) VALUES (?, ?, ?)";
+            try (PreparedStatement stmt = conn.prepareStatement(insertOcor)) {
+                for (int i = atual; i < ocorrencias; i++) {
+                    stmt.setString(1, matricula);
+                    stmt.setInt(2, bimestre);
+                    stmt.setString(3, "Ocorrência registrada");
+                    stmt.executeUpdate();
+                }
+            }
+        }
+    }
+
+    private int extrairNumeroBimestre(String bimestre) {
+        if (bimestre == null || bimestre.isBlank()) {
+            return 1;
+        }
+        for (int i = 0; i < bimestre.length(); i++) {
+            char c = bimestre.charAt(i);
+            if (Character.isDigit(c)) {
+                int num = Character.getNumericValue(c);
+                if (num >= 1 && num <= 4) {
+                    return num;
+                }
+            }
+        }
+        return 1;
     }
 }

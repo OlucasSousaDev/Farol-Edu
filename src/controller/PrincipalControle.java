@@ -135,12 +135,14 @@ public class PrincipalControle {
             @Override
             public void aoVoltarParaTurmas() {
                 recriarTela("turmas");
+                recriarTela("inicio");
                 mostrarTela("turmas");
             }
 
             @Override
             public void aoExcluir() {
                 recriarTela("inicio");
+                recriarTela("turmas");
             }
         };
 
@@ -154,12 +156,14 @@ public class PrincipalControle {
             @Override
             public void aoVoltarParaAlunosTurma(Turma turma) {
                 alunosTurmaControle.carregarTurma(turma);
+                recriarTela("inicio");
                 mostrarTela("alunosTurma");
             }
 
             @Override
             public void aoVoltarParaTurmas() {
                 recriarTela("turmas");
+                recriarTela("inicio");
                 mostrarTela("turmas");
             }
         };

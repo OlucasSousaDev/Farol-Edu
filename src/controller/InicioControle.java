@@ -1,4 +1,4 @@
-    /*
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -8,8 +8,9 @@ import java.util.List;
 import model.Aluno;
 import model.Turma;
 import persistencia.DAO.AlunoDAO;
-import persistencia.PersistenciaException;
 import persistencia.DAO.TurmaDAO;
+import persistencia.Feedback;
+import persistencia.PersistenciaException;
 import view.Principal.TelaInicio;
 
 /**
@@ -44,6 +45,7 @@ public class InicioControle {
                 somaNotas += a.getMediaBimestral();
             }
         } catch (PersistenciaException ex) {
+            Feedback.erro(view, "Erro ao carregar indicadores: " + ex.getMessage());
         }
 
         double mediaGeral = totalAlunos > 0 ? (somaNotas / totalAlunos) : 0.0;
@@ -51,5 +53,7 @@ public class InicioControle {
         view.getLblTurmasAtivas().setText(String.valueOf(totalTurmas));
         view.getLblAlunosMatriculados().setText(String.valueOf(totalAlunos));
         view.getLblMediaGeral().setText(String.format("%.1f", mediaGeral));
+        view.revalidate();
+        view.repaint();
     }
 }
