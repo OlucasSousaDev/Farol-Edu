@@ -15,7 +15,7 @@ import java.sql.SQLException;
 public class ConexaoBD {
 
     private static final String DRIVER  = "org.postgresql.Driver";
-    private static final String URL     = "jdbc:postgresql://localhost:5432/FarolEDU";
+    private static final String URL     = "jdbc:postgresql://localhost:5432/FarolEdu";
     private static final String USUARIO = "postgres";
     private static final String SENHA = "1234";
 

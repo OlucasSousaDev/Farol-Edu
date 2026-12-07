@@ -6,11 +6,11 @@ package controller.Turma;
 
 import javax.swing.DefaultComboBoxModel;
 import model.Professor;
-import persistencia.SessaoUsuario;
 import model.Turma;
-import persistencia.DadosDeExemplo;
+import persistencia.DAO.ProfessorDAO;
 import persistencia.Feedback;
 import persistencia.PersistenciaException;
+import persistencia.SessaoUsuario;
 import persistencia.Turma.TurmaCRUD;
 import view.Turma.panelCadastroTurma;
 
@@ -22,11 +22,13 @@ public class CadastroTurmaControle {
 
     private final panelCadastroTurma view;
     private final TurmaCRUD persistencia;
+    private final ProfessorDAO professorDAO;
     private Runnable aoSalvarCallback;
 
     public CadastroTurmaControle(panelCadastroTurma view, TurmaCRUD persistencia) {
         this.view = view;
         this.persistencia = persistencia;
+        this.professorDAO = new ProfessorDAO();
         carregarProfessor();
         this.view.getBtnSalvar().addActionListener(e -> salvar());
     }
@@ -38,8 +40,12 @@ public class CadastroTurmaControle {
     private void carregarProfessor() {
         DefaultComboBoxModel<String> modelo = new DefaultComboBoxModel<>();
         modelo.addElement("Selecione");
-        for (Professor p : DadosDeExemplo.professores()) {
-            modelo.addElement(p.getNome());
+        try {
+            for (Professor p : professorDAO.listar()) {
+                modelo.addElement(p.getNome());
+            }
+        } catch (Exception ex) {
+            Feedback.erro(view, "Erro ao carregar professores: " + ex.getMessage());
         }
         view.getCbProfessor().setModel(modelo);
     }

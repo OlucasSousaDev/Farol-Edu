@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
 import javax.swing.DefaultComboBoxModel;
 import model.Professor;
 import model.Turma;
-import persistencia.DadosDeExemplo;
+import persistencia.DAO.ProfessorDAO;
 import persistencia.Feedback;
 import persistencia.Listener.NavegacaoTurmaListener;
 import persistencia.PersistenciaException;
@@ -24,12 +24,15 @@ public class EditarTurmaControle {
 
     private final EditarTurma view;
     private final TurmaCRUD persistencia;
+    private final ProfessorDAO professorDAO;
     private Turma turmaAtual;
     private NavegacaoTurmaListener listener;
 
     public EditarTurmaControle(EditarTurma view, TurmaCRUD persistencia) {
+        // TODO code application logic here
         this.view = view;
         this.persistencia = persistencia;
+        this.professorDAO = new ProfessorDAO();
         carregarCombos();
 
         this.view.getBtnSalvar().addActionListener(new ActionListener() {
@@ -50,10 +53,12 @@ public class EditarTurmaControle {
     }
 
     public void setListener(NavegacaoTurmaListener listener) {
+        // TODO code application logic here
         this.listener = listener;
     }
 
     private void carregarCombos() {
+        // TODO code application logic here
         DefaultComboBoxModel<String> modeloNivel = new DefaultComboBoxModel<>();
         modeloNivel.addElement("Selecione");
         modeloNivel.addElement("ENSINO FUNDAMENTAL 1");
@@ -64,13 +69,18 @@ public class EditarTurmaControle {
 
         DefaultComboBoxModel<String> modeloProf = new DefaultComboBoxModel<>();
         modeloProf.addElement("Selecione");
-        for (Professor p : DadosDeExemplo.professores()) {
-            modeloProf.addElement(p.getNome());
+        try {
+            for (Professor p : professorDAO.listar()) {
+                modeloProf.addElement(p.getNome());
+            }
+        } catch (Exception ex) {
+            Feedback.erro(view, "Erro ao carregar professores: " + ex.getMessage());
         }
         view.getCbProfessor().setModel(modeloProf);
     }
 
     public void carregarTurma(Turma turma) {
+        // TODO code application logic here
         this.turmaAtual = turma;
         if (turma == null) {
             return;
@@ -83,6 +93,7 @@ public class EditarTurmaControle {
     }
 
     private void salvar() {
+        // TODO code application logic here
         if (turmaAtual == null) {
             Feedback.erro(view, "Nenhuma turma selecionada para edição.");
             return;
